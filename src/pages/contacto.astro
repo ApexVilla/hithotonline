@@ -1,0 +1,92 @@
+---
+import Base from "../layouts/Base.astro";
+import { station } from "../config/station";
+
+const socials = [
+  ["Instagram", station.socials.instagram],
+  ["TikTok", station.socials.tiktok],
+  ["X", station.socials.x],
+  ["YouTube", station.socials.youtube],
+  ["Facebook", station.socials.facebook],
+] as const;
+const hello = encodeURIComponent(`Hola ${station.name}, quiero dejar un saludo.`);
+---
+
+<Base
+  title="Contacto"
+  description={`Escríbele a ${station.name} por WhatsApp, manda un saludo o una dedicatoria. El formulario abre el chat, no guarda datos.`}
+>
+  <header class="page-hero">
+    <div class="shell">
+      <p class="kicker">Cabina abierta</p>
+      <h1 class="display">Contacto</h1>
+      <p class="lede">
+        Saludos, dedicatorias y pedidos de tema. El formulario no tiene servidor: arma el mensaje y abre WhatsApp
+        para que lo mandes tú.
+      </p>
+    </div>
+  </header>
+  <section class="section">
+    <div class="shell contact-grid">
+      <form class="form" data-saludo data-whatsapp={station.whatsapp} data-brand={station.name} novalidate>
+        <div class="field">
+          <label for="nombre">Nombre</label>
+          <input id="nombre" name="nombre" autocomplete="name" required maxlength="80" placeholder="Tu nombre" />
+        </div>
+        <div class="field">
+          <label for="ciudad">Ciudad</label>
+          <input id="ciudad" name="ciudad" autocomplete="address-level2" required maxlength="80" placeholder="Caracas, Madrid, Miami…" />
+        </div>
+        <div class="field">
+          <label for="tipo">Qué nos mandas</label>
+          <select id="tipo" name="tipo">
+            <option value="saludo">Saludo</option>
+            <option value="dedicatoria">Dedicatoria</option>
+            <option value="pedido">Pedido de tema</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="cancion">Tema, si tienes uno</label>
+          <input id="cancion" name="cancion" maxlength="120" placeholder="Artista y canción" />
+        </div>
+        <div class="field">
+          <label for="mensaje">El mensaje</label>
+          <textarea id="mensaje" name="mensaje" required maxlength="500" placeholder="Para mi mamá en Valencia, que la queremos burda."></textarea>
+        </div>
+        <p class="form-note error" data-form-error hidden role="alert">
+          Cuéntanos tu nombre, desde dónde escribes y un saludo de al menos una frase.
+        </p>
+        <p class="form-note" data-form-ok hidden>
+          Listo. Si WhatsApp no se abrió, permite las ventanas emergentes e inténtalo otra vez.
+        </p>
+        <button class="btn btn-wa" type="submit">Mandar por WhatsApp</button>
+      </form>
+      <aside class="card">
+        <p class="kicker">Directo</p>
+        <h2>WhatsApp de la cabina</h2>
+        <p class="muted" style="margin:0.6rem 0 1rem">
+          Número de ejemplo. Cámbialo en la configuración antes de publicar.
+        </p>
+        <p style="font-family:var(--font-display);font-size:2rem;letter-spacing:-0.03em">{station.whatsappDisplay}</p>
+        <div class="hero-actions">
+          <a class="btn btn-wa" href={`https://wa.me/${station.whatsapp}?text=${hello}`} target="_blank" rel="noopener noreferrer">
+            Abrir WhatsApp
+          </a>
+          <a class="btn btn-ghost" href={`mailto:${station.email}`}>{station.email}</a>
+        </div>
+        <h2 style="margin-top:1.4rem">Redes</h2>
+        <ul class="footer" style="border:0;padding:0.4rem 0 0">
+          {
+            socials.map(([label, href]) => (
+              <li>
+                <a href={href} target="_blank" rel="noopener noreferrer">
+                  {label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </aside>
+    </div>
+  </section>
+</Base>

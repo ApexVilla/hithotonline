@@ -1,0 +1,40 @@
+---
+import StoryArt from "../../components/StoryArt.astro";
+import Base from "../../layouts/Base.astro";
+import { station } from "../../config/station";
+import { news } from "../../data/news";
+import { formatLongDate } from "../../lib/on-air";
+---
+
+<Base
+  title="Noticias"
+  description={`Notas de ejemplo de ${station.name} sobre Venezuela y la diáspora. No son despachos reales.`}
+>
+  <header class="page-hero">
+    <div class="shell">
+      <p class="kicker">Redacción de ejemplo</p>
+      <h1 class="display">Noticias</h1>
+      <p class="lede">
+        Crónicas cortas para Venezuela y para quien oye desde afuera. Todo lo que ves aquí es contenido de muestra,
+        marcado para que no se confunda con un despacho real.
+      </p>
+    </div>
+  </header>
+  <section class="section">
+    <div class="shell cards cols-3">
+      {
+        news.map((story) => (
+          <a class="story-card" href={`/noticias/${story.slug}`}>
+            <StoryArt motif={story.motif} />
+            <span class="badge">Ejemplo</span>
+            <h2 style="font-family:var(--font-display);font-weight:560;font-size:1.7rem;letter-spacing:-0.03em;margin-top:0.55rem">
+              {story.title}
+            </h2>
+            <p class="muted">{story.city} · {formatLongDate(story.date)}</p>
+            <p>{story.excerpt}</p>
+          </a>
+        ))
+      }
+    </div>
+  </section>
+</Base>

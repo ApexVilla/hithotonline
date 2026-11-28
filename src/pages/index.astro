@@ -1,0 +1,225 @@
+---
+import ListenButton from "../components/ListenButton.astro";
+import Portrait from "../components/Portrait.astro";
+import Schedule from "../components/Schedule.astro";
+import StoryArt from "../components/StoryArt.astro";
+import Base from "../layouts/Base.astro";
+import { station } from "../config/station";
+import { charts } from "../data/charts";
+import { events } from "../data/events";
+import { hosts } from "../data/hosts";
+import { news } from "../data/news";
+import { podcasts } from "../data/podcasts";
+import { shoutouts } from "../data/shoutouts";
+import { formatLongDate } from "../lib/on-air";
+
+const faces = hosts.filter((host) => host.id !== "cabina");
+const loop = [...shoutouts, ...shoutouts];
+const cities = [...station.cities, ...station.cities];
+---
+
+<Base radio>
+  <section class="hero">
+    <div class="hero-glow" aria-hidden="true"></div>
+    <div class="stars" aria-hidden="true"></div>
+    <div class="shell hero-grid">
+      <div>
+        <p class="kicker">Señal digital · hora de Venezuela</p>
+        <h1 class="display">Los hits <span class="heat-text">más calientes</span>, de Venezuela pal mundo</h1>
+        <p class="lede">
+          Salsa, gaita, merengue, reggaetón, joropo y pop latino. Una sola cabina para Caracas,
+          Maracaibo, Bogotá, Madrid, Miami, Santiago, Lima y São Paulo.
+        </p>
+        <div class="hero-actions">
+          <ListenButton />
+          <a class="btn btn-ghost" href="/programacion">Ver la programación</a>
+        </div>
+      </div>
+      <aside class="onair" aria-label="Ahora en la cabina">
+        <p class="kicker">En el aire · <span data-clock>--:--</span> <span data-weekday></span></p>
+        <h2 class="display" data-now-title>Sintoniza la señal</h2>
+        <p class="who" data-now-host>HitHotOnline</p>
+        <p class="muted" data-now-blurb>La parrilla está en hora de Venezuela, sin cambio de horario.</p>
+        <div class="track-row">
+          <img data-track-art src="/brand/cover.svg" alt="" width="72" height="72" />
+          <div>
+            <strong data-track-title>Conectando el tema…</strong>
+            <span data-track-artist>{station.name}</span>
+          </div>
+        </div>
+        <p class="muted">Sigue · <span data-next-title>la próxima hora</span> · <span data-next-time></span></p>
+      </aside>
+    </div>
+    <svg class="avila" viewBox="0 0 1440 220" preserveAspectRatio="none" aria-hidden="true">
+      <path fill="#120d0b" d="M0 220V130C160 130 240 40 420 72c150 34 190-36 340-8 150 28 210-20 360 18 120 30 200 40 320 8v130z"></path>
+      <path fill="#1c1411" d="M0 220V168C220 150 340 110 540 142c180 28 240-30 420 8 160 34 260 10 480-6v76z"></path>
+    </svg>
+  </section>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      {cities.map((city) => (
+        <span><strong>{city.name}</strong> · {city.note}</span>
+      ))}
+    </div>
+  </div>
+  <p class="sr-only">Se escucha en {station.cities.map((city) => city.name).join(", ")}.</p>
+
+  <section class="section">
+    <div class="shell">
+      <div class="section-head">
+        <div>
+          <p class="kicker">Hoy en la cabina</p>
+          <h2 class="display">La parrilla, en vivo</h2>
+        </div>
+        <a class="btn btn-ghost" href="/programacion">Semana completa</a>
+      </div>
+      <Schedule variant="today" />
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="shell">
+      <div class="section-head">
+        <div>
+          <p class="kicker">Ejemplo</p>
+          <h2 class="display">Saludos que cruzan el mar</h2>
+        </div>
+      </div>
+      <div class="marquee">
+        <div class="marquee-track">
+          {loop.map((item) => (
+            <span><strong>{item.city}.</strong> {item.text}</span>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="shell">
+      <div class="section-head">
+        <div>
+          <p class="kicker">Ranking de ejemplo</p>
+          <h2 class="display">Lo que está pegando</h2>
+        </div>
+        <a class="btn btn-ghost" href="/ranking">Ver géneros</a>
+      </div>
+      <ol class="rank">
+        {charts.hot.slice(0, 5).map((song) => (
+          <li>
+            <span class="rank-num">{song.rank}</span>
+            <div>
+              <strong>{song.title}</strong>
+              <p class="muted">{song.artist} · {song.genre}</p>
+            </div>
+            <a href={`/contacto?cancion=${encodeURIComponent(song.title)}&artista=${encodeURIComponent(song.artist)}`}>Pedirla</a>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="shell">
+      <div class="section-head">
+        <div>
+          <p class="kicker">Locutores</p>
+          <h2 class="display">Las voces de la casa</h2>
+        </div>
+        <a class="btn btn-ghost" href="/locutores">Conocerlos</a>
+      </div>
+      <div class="hosts">
+        {faces.slice(0, 3).map((host) => (
+          <a class="host-card" href={`/locutores#${host.id}`}>
+            <Portrait id={host.id} name={host.name} />
+            <div>
+              <p class="kicker">{host.city}</p>
+              <h3>{host.name}</h3>
+              <p class="muted">{host.show}</p>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="shell">
+      <div class="section-head">
+        <div>
+          <p class="kicker">Contenido de ejemplo</p>
+          <h2 class="display">Desde Venezuela y desde lejos</h2>
+        </div>
+        <a class="btn btn-ghost" href="/noticias">Todas las notas</a>
+      </div>
+      <div class="cards cols-3">
+        {news.slice(0, 3).map((story) => (
+          <a class="story-card" href={`/noticias/${story.slug}`}>
+            <StoryArt motif={story.motif} />
+            <span class="badge">Ejemplo</span>
+            <h3 style="margin-top:0.6rem">{story.title}</h3>
+            <p class="muted">{story.city} · {formatLongDate(story.date)}</p>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="shell contact-grid">
+      <div>
+        <p class="kicker">On demand</p>
+        <h2 class="display">Para oír cuando puedas</h2>
+        <div class="cards" style="margin-top:1rem">
+          {podcasts.slice(0, 2).map((show) => (
+            <a class="pod-card" href="/podcasts">
+              <h3>{show.title}</h3>
+              <p class="muted">{show.host}</p>
+              <p>{show.blurb}</p>
+            </a>
+          ))}
+        </div>
+      </div>
+      <div>
+        <p class="kicker">Agenda de ejemplo</p>
+        <h2 class="display">Donde nos vemos</h2>
+        <div class="events" style="margin-top:1rem">
+          {events.slice(0, 2).map((item) => (
+            <a class="event-card" href="/eventos">
+              <span class="badge">Ejemplo</span>
+              <p class="event-date">{formatLongDate(item.date)}</p>
+              <h3>{item.title}</h3>
+              <p class="muted">{item.city} · {item.place}</p>
+            </a>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="shell">
+      <div class="section-head">
+        <div>
+          <p class="kicker">La audiencia</p>
+          <h2 class="display">Se oye en estos lares</h2>
+        </div>
+      </div>
+      <div class="cities">
+        {station.cities.map((city) => (
+          <article class="city">
+            <strong>{city.name}</strong>
+            <p class="muted">{city.note}</p>
+          </article>
+        ))}
+      </div>
+      <div class="hero-actions" style="margin-top:1.5rem">
+        <a class="btn btn-wa" href={`https://wa.me/${station.whatsapp}?text=${encodeURIComponent(`Hola ${station.name}, quiero dejar un saludo.`)}`} target="_blank" rel="noopener noreferrer">
+          Escribir por WhatsApp
+        </a>
+        <a class="btn btn-ghost" href="/contacto">Manda tu dedicatoria</a>
+      </div>
+    </div>
+  </section>
+</Base>

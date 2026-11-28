@@ -1,0 +1,50 @@
+---
+import Logo from "./Logo.astro";
+import { station } from "../config/station";
+import { nav } from "../lib/nav";
+
+const year = new Date().getFullYear();
+const socials = [
+  ["Instagram", station.socials.instagram],
+  ["TikTok", station.socials.tiktok],
+  ["X", station.socials.x],
+  ["YouTube", station.socials.youtube],
+  ["Facebook", station.socials.facebook],
+] as const;
+---
+
+<footer class="footer">
+  <div class="shell footer-grid">
+    <div>
+      <Logo />
+      <p class="lede" style="margin-top:0.8rem">{station.tagline}</p>
+      <p style="margin-top:0.4rem">{station.domain}</p>
+    </div>
+    <div>
+      <h2>Señal</h2>
+      <ul>
+        {nav.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
+      </ul>
+    </div>
+    <div>
+      <h2>Cabina</h2>
+      <ul>
+        <li><a href={`mailto:${station.email}`}>{station.email}</a></li>
+        <li>
+          <a href={`https://wa.me/${station.whatsapp}`} target="_blank" rel="noopener noreferrer">
+            WhatsApp {station.whatsappDisplay}
+          </a>
+        </li>
+        {socials.map(([label, href]) => (
+          <li><a href={href} target="_blank" rel="noopener noreferrer">{label}</a></li>
+        ))}
+      </ul>
+    </div>
+  </div>
+  <div class="shell fine">
+    <p>
+      © {year} {station.name}. Noticias, ranking, podcasts, eventos y saludos de esta demo son contenido de ejemplo.
+      El audio usa un stream público de prueba: cámbialo en la configuración antes de emitir.
+    </p>
+  </div>
+</footer>

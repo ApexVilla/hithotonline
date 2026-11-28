@@ -1,0 +1,79 @@
+---
+import { hostById } from "../data/hosts";
+import { shows } from "../data/shows";
+import { WEEK, grid, showsForDay } from "../lib/on-air";
+
+interface Props {
+  variant?: "grid" | "today";
+}
+const { variant = "grid" } = Astro.props;
+const rows = grid(shows);
+const byDay = WEEK.map((day) => ({ day, items: showsForDay(shows, day.id) }));
+---
+
+<div class:list={["schedule", variant === "grid" ? "week-grid-mode" : "week-today"]} data-week id={variant}>
+  <script is:inline>
+    (function () {
+      var el = document.currentScript && document.currentScript.parentElement;
+      if (!el || el.getAttribute("data-active")) return;
+      var w = new Intl.DateTimeFormat("en-US", { timeZone: "America/Caracas", weekday: "short" }).format(new Date());
+      var map = { Sun: "0", Mon: "1", Tue: "2", Wed: "3", Thu: "4", Fri: "5", Sat: "6" };
+      var day = map[w] || "1";
+      el.setAttribute("data-active", day);
+      el.setAttribute("data-today", day);
+    })();
+  </script>
+  <div class="day-tabs" role="tablist" aria-label="Día de la semana">
+    {
+      WEEK.map((day) => (
+        <button type="button" data-pick-day={day.id} aria-pressed="false">
+          {day.short}
+        </button>
+      ))
+    }
+  </div>
+  {
+    variant === "today" ? (
+      byDay.map(({ day, items }) => (
+        <ol class="today" data-day-panel={day.id}>
+          {items.map((show) => {
+            const host = hostById(show.hostId);
+            return (
+              <li data-live-key={`${show.id}-${day.id}`} data-tone={show.tone}>
+                <time datetime={show.start}>{show.start}</time>
+                <div>
+                  <a href={`/locutores#${show.hostId}`}>{show.title}</a>
+                  <p class="muted">{host?.name}</p>
+                </div>
+                <span class="live-tag badge">Al aire</span>
+              </li>
+            );
+          })}
+        </ol>
+      ))
+    ) : (
+      <div class="week-grid">
+        {WEEK.map((day) => (
+          <div class="day-col" data-day={day.id}>
+            <h3>{day.long}</h3>
+            {rows.map((row) => {
+              const show = row.cells[day.id];
+              if (!show) return null;
+              const host = hostById(show.hostId);
+              return (
+                <article class="cell" data-tone={show.tone} data-live-key={`${show.id}-${day.id}`}>
+                  <span class="live-tag badge">Al aire</span>
+                  <time>
+                    {show.start}–{show.end}
+                  </time>
+                  <a href={`/locutores#${show.hostId}`}>{show.title}</a>
+                  <p>{host?.name}</p>
+                </article>
+              );
+            })}
+          </div>
+        ))}
+      </div>
+    )
+  }
+</div>

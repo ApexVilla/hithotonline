@@ -1,0 +1,13 @@
+---
+interface Props {
+  variant?: "heat" | "ghost";
+}
+const { variant = "heat" } = Astro.props;
+---
+
+<button type="button" class:list={["btn", variant === "heat" ? "btn-heat" : "btn-ghost"]} data-listen>
+  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+    <path fill="currentColor" d="M8 5.5v13l11-6.5z"></path>
+  </svg>
+  <span data-listen-label>Escuchar en vivo</span>
+</button>

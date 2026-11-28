@@ -1,0 +1,47 @@
+---
+import Base from "../layouts/Base.astro";
+import { station } from "../config/station";
+import { events } from "../data/events";
+import { formatLongDate } from "../lib/on-air";
+---
+
+<Base
+  title="Eventos"
+  description={`Agenda de ejemplo de ${station.name} en Venezuela y en la diáspora. Las fechas son de muestra.`}
+>
+  <header class="page-hero">
+    <div class="shell">
+      <p class="kicker">Agenda de ejemplo</p>
+      <h1 class="display">Eventos</h1>
+      <p class="lede">
+        De El Hatillo a Lavapiés, de Barquisimeto a São Paulo. Estas fechas son una maqueta para mostrar la agenda:
+        no reserves todavía, porque la cabina real aún no las confirmó.
+      </p>
+    </div>
+  </header>
+  <section class="section">
+    <div class="shell" data-events data-region="all">
+      <div class="chips" role="tablist" aria-label="Dónde">
+        <button type="button" data-pick-region="all" aria-pressed="true">Todas</button>
+        <button type="button" data-pick-region="ve" aria-pressed="false">Venezuela</button>
+        <button type="button" data-pick-region="diaspora" aria-pressed="false">Diáspora</button>
+      </div>
+      <div class="events">
+        {
+          events.map((item) => (
+            <article class="event-card" data-region-item={item.region}>
+              <span class="badge">Ejemplo</span>
+              <p class="event-date">{formatLongDate(item.date)}</p>
+              <h2>{item.title}</h2>
+              <p>
+                {item.city} · {item.place}
+              </p>
+              <p class="muted">{item.time}</p>
+              <p>{item.blurb}</p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,47 @@
+---
+import Logo from "./Logo.astro";
+import { station } from "../config/station";
+import { isCurrent, nav } from "../lib/nav";
+
+const path = Astro.url.pathname;
+---
+
+<header class="header">
+  <div class="shell header-row">
+    <a href="/" aria-label={station.name}>
+      <Logo />
+    </a>
+    <nav class="desktop-nav" aria-label="Principal">
+      {
+        nav.map((item) => (
+          <a href={item.href} aria-current={isCurrent(path, item.href) ? "page" : undefined}>
+            {item.label}
+          </a>
+        ))
+      }
+    </nav>
+    <div class="header-actions">
+      <button type="button" class="header-listen" data-listen>En vivo</button>
+      <button
+        type="button"
+        class="menu-btn"
+        data-nav-toggle
+        aria-expanded="false"
+        aria-controls="menu-movil"
+      >
+        Menú
+      </button>
+    </div>
+  </div>
+  <div class="shell">
+    <nav id="menu-movil" class="mobile-nav" data-nav-panel hidden aria-label="Móvil">
+      {
+        nav.map((item) => (
+          <a href={item.href} aria-current={isCurrent(path, item.href) ? "page" : undefined}>
+            {item.label}
+          </a>
+        ))
+      }
+    </nav>
+  </div>
+</header>

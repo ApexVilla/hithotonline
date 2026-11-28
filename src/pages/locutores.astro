@@ -1,0 +1,42 @@
+---
+import ListenButton from "../components/ListenButton.astro";
+import Portrait from "../components/Portrait.astro";
+import Base from "../layouts/Base.astro";
+import { station } from "../config/station";
+import { hosts } from "../data/hosts";
+---
+
+<Base
+  title="Locutores"
+  description={`Las voces de ${station.name}: mañanas, salsa, urbano, gaita, ranking y la diáspora.`}
+>
+  <header class="page-hero">
+    <div class="shell">
+      <p class="kicker">La cabina</p>
+      <h1 class="display">Locutores</h1>
+      <p class="lede">Seis voces y una madrugada que no se apaga. Cada quien tiene su hora y su ciudad.</p>
+    </div>
+  </header>
+  <section class="section">
+    <div class="shell hosts">
+      {
+        hosts.map((host) => (
+          <article class="host-card" id={host.id}>
+            <Portrait id={host.id} name={host.name} />
+            <div class="host-top">
+              <p class="kicker">{host.role}</p>
+              <span class="badge">{host.city}</span>
+            </div>
+            <h2 class="display" style="font-size:2.2rem">{host.aka ? `${host.name}, ${host.aka}` : host.name}</h2>
+            <p><strong>{host.show}</strong> · {host.slot}</p>
+            <p class="muted">{host.bio}</p>
+            <a href="/programacion">Ver su hora en la parrilla</a>
+          </article>
+        ))
+      }
+    </div>
+    <div class="shell hero-actions" style="margin-top:1.5rem">
+      <ListenButton />
+    </div>
+  </section>
+</Base>

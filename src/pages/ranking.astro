@@ -1,0 +1,59 @@
+---
+import Base from "../layouts/Base.astro";
+import { station } from "../config/station";
+import { charts, genres, type GenreId } from "../data/charts";
+
+const moveLabel = { up: "Sube", down: "Baja", same: "Igual", new: "Nueva" } as const;
+---
+
+<Base
+  title="Ranking"
+  description={`Ranking de ejemplo de ${station.name}: salsa, merengue, gaita, reggaetón, joropo y pop latino. No es una medición oficial.`}
+>
+  <header class="page-hero">
+    <div class="shell">
+      <p class="kicker">Lista de ejemplo</p>
+      <h1 class="display">Ranking</h1>
+      <p class="lede">
+        Una muestra de cómo se vería el chart de la emisora. No es una medición oficial: son temas que la cabina
+        pondría en rotación, ordenados para enseñar el formato. El joropo convive aquí con pasajes llaneros.
+      </p>
+    </div>
+  </header>
+  <section class="section">
+    <div class="shell" data-charts data-genre="hot">
+      <div class="chips" role="tablist" aria-label="Género">
+        {
+          genres.map((genre) => (
+            <button type="button" data-pick-genre={genre.id} aria-pressed={genre.id === "hot" ? "true" : "false"}>
+              {genre.label}
+            </button>
+          ))
+        }
+      </div>
+      {
+        (Object.keys(charts) as GenreId[]).map((id) => (
+          <ol class="rank" data-chart={id}>
+            {charts[id].map((song) => (
+              <li>
+                <span class="rank-num">{song.rank}</span>
+                <div>
+                  <strong>{song.title}</strong>
+                  <p class="muted">
+                    {song.artist} · {song.genre} · {song.weeks} {song.weeks === 1 ? "semana" : "semanas"}
+                  </p>
+                </div>
+                <div style="display:grid;justify-items:end;gap:0.25rem">
+                  <span class={`move ${song.move}`}>{moveLabel[song.move]}</span>
+                  <a href={`/contacto?cancion=${encodeURIComponent(song.title)}&artista=${encodeURIComponent(song.artist)}`}>
+                    Pedirla
+                  </a>
+                </div>
+              </li>
+            ))}
+          </ol>
+        ))
+      }
+    </div>
+  </section>
+</Base>

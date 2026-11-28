@@ -1,0 +1,39 @@
+---
+import { station } from "../config/station";
+const gid = `mark-${Math.random().toString(36).slice(2, 8)}`;
+---
+
+<span class="logo">
+  <svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true">
+    <defs>
+      <linearGradient id={gid} x1="8" y1="56" x2="58" y2="8" gradientUnits="userSpaceOnUse">
+        <stop stop-color={station.colors.gold}></stop>
+        <stop offset=".48" stop-color={station.colors.heat}></stop>
+        <stop offset="1" stop-color="#ff2d6a"></stop>
+      </linearGradient>
+    </defs>
+    <rect width="64" height="64" rx="16" fill="#140e0c"></rect>
+    <circle cx="32" cy="32" r="22" fill="none" stroke={`url(#${gid})`} stroke-width="2.2"></circle>
+    <g fill={station.colors.gold}>
+      <circle cx="12.3" cy="24.8" r="1.05"></circle>
+      <circle cx="15.9" cy="18.5" r="1.05"></circle>
+      <circle cx="21.5" cy="13.8" r="1.15"></circle>
+      <circle cx="28.4" cy="11.3" r="1.25"></circle>
+      <circle cx="35.6" cy="11.3" r="1.25"></circle>
+      <circle cx="42.5" cy="13.8" r="1.15"></circle>
+      <circle cx="48.1" cy="18.5" r="1.05"></circle>
+      <circle cx="51.7" cy="24.8" r="1.05"></circle>
+    </g>
+    <path d="M12 43c4 0 6-9 11-8 5 1 5-10 11-8 6 2 7-8 13-2 3 3 4 8 5 10" fill="none" stroke={`url(#${gid})`} stroke-width="2.4" stroke-linecap="round"></path>
+    <path d="M16 48h32" stroke={station.colors.lagoon} stroke-width="1.6" stroke-linecap="round"></path>
+  </svg>
+  <span class="logo-words">
+    <span class="logo-name">
+      <span class="logo-plain">{station.wordmark.plain}</span><span class="logo-heat">{station.wordmark.heat}</span>
+    </span>
+    <span class="logo-suffix">
+      <span class="tricolor" aria-hidden="true"><i></i><i></i><i></i></span>
+      {station.wordmark.suffix}
+    </span>
+  </span>
+</span>

@@ -1,0 +1,15 @@
+import react from "@astrojs/react";
+import sitemap from "@astrojs/sitemap";
+import tailwindcss from "@tailwindcss/vite";
+import { defineConfig } from "astro/config";
+import { station } from "./src/config/station";
+
+export default defineConfig({
+  site: station.url,
+  output: "static",
+  devToolbar: { enabled: false },
+  integrations: [react(), sitemap()],
+  vite: {
+    plugins: [tailwindcss()],
+  },
+});

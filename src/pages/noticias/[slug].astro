@@ -1,0 +1,44 @@
+---
+import StoryArt from "../../components/StoryArt.astro";
+import Base from "../../layouts/Base.astro";
+import { news } from "../../data/news";
+import { formatLongDate } from "../../lib/on-air";
+
+export function getStaticPaths() {
+  return news.map((story) => ({
+    params: { slug: story.slug },
+    props: { story },
+  }));
+}
+
+const { story } = Astro.props;
+const more = news.filter((item) => item.slug !== story.slug).slice(0, 3);
+---
+
+<Base title={story.title} description={`${story.excerpt} Nota de ejemplo, no es una noticia real.`}>
+  <article class="section">
+    <div class="shell article">
+      <p><a href="/noticias">← Noticias</a></p>
+      <p class="notice">Contenido de ejemplo. Esta nota es una maqueta editorial y no informa un hecho real.</p>
+      <StoryArt motif={story.motif} />
+      <p class="kicker">{story.kicker} · {story.city}</p>
+      <h1 class="display">{story.title}</h1>
+      <p class="muted">{formatLongDate(story.date)}</p>
+      {story.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+    </div>
+    <div class="shell" style="margin-top:2.5rem">
+      <h2 class="display" style="font-size:2rem;margin-bottom:1rem">Otras notas de ejemplo</h2>
+      <div class="cards cols-3">
+        {
+          more.map((item) => (
+            <a class="story-card" href={`/noticias/${item.slug}`}>
+              <span class="badge">Ejemplo</span>
+              <h3>{item.title}</h3>
+              <p class="muted">{item.city}</p>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </article>
+</Base>

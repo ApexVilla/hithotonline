@@ -1,0 +1,102 @@
+---
+import { ClientRouter } from "astro:transitions";
+import AudioBoot from "../components/AudioBoot.astro";
+import Footer from "../components/Footer.astro";
+import Header from "../components/Header.astro";
+import Player from "../components/Player";
+import { station } from "../config/station";
+import "../styles/global.css";
+
+interface Props {
+  title?: string;
+  description?: string;
+  radio?: boolean;
+}
+
+const { title, description = station.description, radio = false } = Astro.props;
+const pageTitle = title ? `${title} · ${station.name}` : `${station.name} · ${station.tagline}`;
+const canonical = new URL(Astro.url.pathname, station.url).href;
+const image = new URL("/og.png", station.url).href;
+const theme = station.colors;
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": radio ? "RadioStation" : "WebPage",
+  name: radio ? station.name : pageTitle,
+  description,
+  url: canonical,
+  inLanguage: station.locale,
+  ...(radio
+    ? {
+        broadcastDisplayName: station.name,
+        areaServed: ["VE", "CO", "ES", "US", "CL", "PE", "BR"],
+      }
+    : {
+        isPartOf: { "@type": "WebSite", name: station.name, url: station.url },
+      }),
+};
+---
+
+<!doctype html>
+<html
+  lang={station.locale}
+  style={`--bg:${theme.bg};--elev:${theme.elev};--soft:${theme.soft};--ink:${theme.ink};--muted:${theme.muted};--heat:${theme.heat};--gold:${theme.gold};--lagoon:${theme.lagoon};--line:${theme.line}`}
+>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta name="theme-color" content={theme.bg} />
+    <meta name="author" content={station.name} />
+    <meta name="robots" content="index,follow" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_VE" />
+    <meta property="og:site_name" content={station.name} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={image} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={`${station.name}: ${station.tagline}`} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={image} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content={station.shortName} />
+    <meta name="generator" content={Astro.generator} />
+    <ClientRouter />
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd).replace(/</g, "\\u003c")} />
+  </head>
+  <body>
+    <AudioBoot />
+    <a class="skip" href="#contenido">Saltar al contenido</a>
+    <Header />
+    <main id="contenido">
+      <slot />
+    </main>
+    <Footer />
+    <Player client:load transition:persist="hithot-player" />
+    <script>
+      import "../scripts/site";
+    </script>
+    {
+      import.meta.env.PROD && (
+        <script is:inline>
+          if ("serviceWorker" in navigator) {
+            window.addEventListener("load", () => {
+              navigator.serviceWorker.register("/sw.js").catch(() => {});
+            });
+          }
+        </script>
+      )
+    }
+  </body>
+</html>
