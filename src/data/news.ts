@@ -8,7 +8,8 @@ export const news: Story[] = [
     city: "Madrid · Bogotá · Miami",
     date: "2026-11-26T16:00:00-04:00",
     excerpt: "En las salas de Madrid y en los patios de Doral ya se ensaya el mismo coro. Diciembre viaja más rápido que el pasaje.",
-    motif: "drum",
+    image: "/media/shows/drums.jpg",
+    imageAlt: "Manos sobre un tambor en un ensayo. Foto de archivo, no de una parranda real de esta semana.",
     paragraphs: [
       "Este texto es un ejemplo editorial para mostrar cómo se vería una nota en HitHotOnline. No es una noticia real ni está atribuida a una fuente.",
       "Cuando llega noviembre, el grupo de WhatsApp de la familia se llena de audios de gaita aunque afuera haga frío. En Madrid, una asociación de zulianos reserva un sótano en Lavapiés para ensayar «Sin rencor» con más corazón que afinación. En Bogotá, el sábado se improvisa una tarima en un garaje de Chapinero. En Miami, el furro aparece en el maletero como si fuera un termo.",
@@ -23,7 +24,8 @@ export const news: Story[] = [
     city: "Caracas",
     date: "2026-11-22T16:00:00-04:00",
     excerpt: "Un recorrido de ejemplo por los bares donde el bajo todavía manda y nadie se queda sentado por educación.",
-    motif: "vinyl",
+    image: "/media/shows/caracas.jpg",
+    imageAlt: "Panorámica de Caracas con el Ávila al fondo. Foto de Wilfredor, Wikimedia Commons.",
     paragraphs: [
       "Pieza de ejemplo. Los locales y las noches que se mencionan son ficticios, armados para la maqueta del sitio.",
       "Hay una hora en Caracas, justo después de las seis, en la que el tráfico de la autopista y un trombón se parecen: los dos empujan. En esta crónica imaginada, Cayayo Mendoza se mete a tres bares de Sabana Grande y sale con la camisa pegada y una lista de temas que la gente pidió a gritos.",
@@ -38,7 +40,8 @@ export const news: Story[] = [
     city: "Lima · Santiago",
     date: "2026-11-18T16:00:00-04:00",
     excerpt: "Entre el pedido y la salsa de ajo, una misma cola de canciones. Ejemplo de cómo contar la diáspora sin drama de más.",
-    motif: "city",
+    image: "/media/shows/city.jpg",
+    imageAlt: "Ciudad de noche, con edificios iluminados. Foto de archivo para la nota de ejemplo.",
     paragraphs: [
       "Nota de ejemplo, escrita para la demo. No recoge una encuesta real.",
       "En Barranco hay una arepera que abre tarde y cierra cuando el último venezolano deja de discutir si la reina pepiada lleva más o menos pollo. En Santiago, el mismo debate ocurre con bufanda. La playlist, en esta ficción, es casi idéntica: un hit de radio, una gaita que alguien mandó por el grupo y un joropo para recordar que el domingo existe.",
@@ -53,7 +56,8 @@ export const news: Story[] = [
     city: "Barquisimeto",
     date: "2026-11-12T16:00:00-04:00",
     excerpt: "El locutor de la casa adelanta un especial de joropo. Es contenido de la emisora de ejemplo, no un anuncio real.",
-    motif: "avila",
+    image: "/media/shows/guitar.jpg",
+    imageAlt: "Guitarra acústica de cerca. Foto de archivo para el especial de joropo de ejemplo.",
     paragraphs: [
       "Este aviso es ficticio: Cheo Navarro es un locutor creado para HitHotOnline.",
       "El programa del domingo va a abrir con Alma llanera y no piensa disculparse. Después vienen un pasaje de Simón Díaz y una hora en la que Cheo cuenta, sin apuro, cómo se oye el cuatro cuando uno está lejos del llano y la ventana da a un patio de luz.",
@@ -68,7 +72,8 @@ export const news: Story[] = [
     city: "Barcelona",
     date: "2026-11-04T16:00:00-04:00",
     excerpt: "Un ejemplo de nota corta sobre el reggaetón que se prueba primero en la calle, no en la reunión de programación.",
-    motif: "wave",
+    image: "/media/shows/street.jpg",
+    imageAlt: "Público en un concierto, visto desde atrás. Foto de archivo.",
     paragraphs: [
       "Texto de ejemplo. No describe un estudio ni una escena verificada esta semana.",
       "Diego Alvarado insiste en una cosa: el tema que va a pegar se prueba con el carro parado en el semáforo, no con una pizarra. Si en Puerto La Cruz nadie sube el volumen, el tema no entra a La Calle. Si lo suben, el ranking lo va a encontrar después.",
@@ -83,7 +88,8 @@ export const news: Story[] = [
     city: "São Paulo",
     date: "2026-10-28T16:00:00-04:00",
     excerpt: "Un aviso de ejemplo: los saludos del sur del continente entran en Cartas de la diáspora.",
-    motif: "stars",
+    image: "/media/shows/nightclub.jpg",
+    imageAlt: "Sala oscura con luces de concierto. Foto de archivo para el aviso de São Paulo.",
     paragraphs: [
       "Comunicado de demostración. El número de WhatsApp del sitio es un placeholder y esta apertura de línea no está ocurriendo.",
       "A la hora de Caracas, en São Paulo ya va caída la tarde. Andreína quiere ese desfase en el programa: que alguien cuente cómo se oye una gaita en un apartamento del centro mientras abajo pasa el bus. El saludo no tiene que ser largo. El nombre, la ciudad y la canción alcanzan.",

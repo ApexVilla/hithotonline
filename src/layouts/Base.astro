@@ -39,7 +39,7 @@ const jsonLd = {
 <!doctype html>
 <html
   lang={station.locale}
-  style={`--bg:${theme.bg};--elev:${theme.elev};--soft:${theme.soft};--ink:${theme.ink};--muted:${theme.muted};--heat:${theme.heat};--gold:${theme.gold};--lagoon:${theme.lagoon};--line:${theme.line}`}
+  style={`--bg:${theme.bg};--elev:${theme.elev};--soft:${theme.soft};--ink:${theme.ink};--muted:${theme.muted};--heat:${theme.heat};--gold:${theme.gold};--lagoon:${theme.lagoon};--line:${theme.line};--mast:${theme.mast}`}
 >
   <head>
     <meta charset="utf-8" />
@@ -47,7 +47,7 @@ const jsonLd = {
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
-    <meta name="theme-color" content={theme.bg} />
+    <meta name="theme-color" content={theme.mast} />
     <meta name="author" content={station.name} />
     <meta name="robots" content="index,follow" />
     <meta property="og:type" content="website" />
@@ -78,12 +78,14 @@ const jsonLd = {
   <body>
     <AudioBoot />
     <a class="skip" href="#contenido">Saltar al contenido</a>
-    <Header />
+    <div class="mast">
+      <Header />
+      <Player client:load transition:persist="hithot-player" />
+    </div>
     <main id="contenido">
       <slot />
     </main>
     <Footer />
-    <Player client:load transition:persist="hithot-player" />
     <script>
       import "../scripts/site";
     </script>

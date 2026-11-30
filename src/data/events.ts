@@ -10,6 +10,7 @@ export const events: EventItem[] = [
     time: "21:00",
     region: "ve",
     blurb: "Ejemplo de fecha. Una tarima chica, chocolate y los coros que todo el mundo se sabe.",
+    image: "/media/shows/drums.jpg",
   },
   {
     id: "salsa-madrid",
@@ -20,6 +21,7 @@ export const events: EventItem[] = [
     time: "20:00 hora local",
     region: "diaspora",
     blurb: "Ejemplo. Viernes de Cayayo trasladado a una sala prestada, con la señal de la emisora de fondo.",
+    image: "/media/shows/dance.jpg",
   },
   {
     id: "miami-meetup",
@@ -30,6 +32,7 @@ export const events: EventItem[] = [
     time: "19:00 hora local",
     region: "diaspora",
     blurb: "Ejemplo de encuentro. Escucha colectiva, fotos con la cabina y pedidos en vivo por WhatsApp.",
+    image: "/media/shows/concert.jpg",
   },
   {
     id: "joropo-barquisimeto",
@@ -40,6 +43,7 @@ export const events: EventItem[] = [
     time: "10:00",
     region: "ve",
     blurb: "Ejemplo. Domingo de arpa con Cheo como maestro de ceremonias. Trae sombrero si el sol aprieta.",
+    image: "/media/shows/guitar.jpg",
   },
   {
     id: "arepa-lima",
@@ -50,6 +54,7 @@ export const events: EventItem[] = [
     time: "18:00 hora local",
     region: "diaspora",
     blurb: "Ejemplo. Una tarde para oír el ranking juntos y discutir, como se debe, el relleno de la arepa.",
+    image: "/media/shows/city.jpg",
   },
   {
     id: "merengue-bogota",
@@ -60,6 +65,7 @@ export const events: EventItem[] = [
     time: "21:00 hora local",
     region: "diaspora",
     blurb: "Ejemplo. Pista chica, merengue largo y saludos a Caracas entre canción y canción.",
+    image: "/media/shows/stage.jpg",
   },
   {
     id: "sao-paulo",
@@ -70,6 +76,7 @@ export const events: EventItem[] = [
     time: "17:00 hora local",
     region: "diaspora",
     blurb: "Ejemplo. La cabina abre la línea mientras el grupo se junta a oír la misma señal.",
+    image: "/media/shows/nightclub.jpg",
   },
   {
     id: "sunset-santiago",
@@ -80,5 +87,6 @@ export const events: EventItem[] = [
     time: "19:30 hora local",
     region: "diaspora",
     blurb: "Ejemplo. Atardecer, pop latino y una gaita al final para los que extrañan el calor.",
+    image: "/media/shows/festival.jpg",
   },
 ];

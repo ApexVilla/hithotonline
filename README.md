@@ -4,6 +4,8 @@ Site da emissora digital **HitHotOnline** (`hithotonline.com`), feito para quem 
 
 A cópia da interface está em espanhol venezuelano. Este README está em português.
 
+O visual é de site de emissora: barra preta com o player, carrossel de programas, notícias, ranking e rodapé comercial. As fotos ficam em `public/media/` e os créditos em `/creditos`.
+
 ## Rodar
 
 ```bash

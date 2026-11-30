@@ -60,17 +60,11 @@ function paint(canvas: HTMLCanvasElement, bins: number[] | null, playing: boolea
     else if (playing) {
       level = 0.16 + 0.74 * Math.abs(Math.sin(t * 2.1 + i * 0.48) * Math.cos(t * 0.7 + i * 0.31));
     }
-    const h = Math.max(3, level * height);
+    const h = Math.max(2, level * height);
     const x = i * (barW + gap);
     const y = height - h;
-    const grad = ctx.createLinearGradient(0, y, 0, height);
-    grad.addColorStop(0, "#f0c36a");
-    grad.addColorStop(0.5, "#ff4d2e");
-    grad.addColorStop(1, "#3ddec8");
-    ctx.fillStyle = grad;
-    ctx.beginPath();
-    ctx.roundRect(x, y, barW, h, 99);
-    ctx.fill();
+    ctx.fillStyle = playing ? "#e10600" : "rgba(255,255,255,0.28)";
+    ctx.fillRect(x, y, barW, h);
   }
 }
 

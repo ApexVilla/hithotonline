@@ -1,5 +1,4 @@
 ---
-import ListenButton from "../components/ListenButton.astro";
 import Base from "../layouts/Base.astro";
 import { station } from "../config/station";
 import { podcasts } from "../data/podcasts";
@@ -8,30 +7,27 @@ import { formatLongDate } from "../lib/on-air";
 
 <Base
   title="Podcasts"
-  description={`Programas on demand de ${station.name}. Los episodios de esta demo todavía no tienen audio: la señal en vivo sí.`}
+  description={`Programas on demand de ${station.name}. En esta demo los episodios no tienen archivo de audio.`}
 >
-  <header class="page-hero">
+  <header class="page-head">
     <div class="shell">
       <p class="kicker">On demand</p>
       <h1 class="display">Podcasts</h1>
       <p class="lede">
-        Para oír cuando no estás en vivo. En esta maqueta los episodios traen la nota y la duración, y el audio
-        llega cuando la emisora publique los archivos. Mientras tanto, la señal no se apaga.
+        Cuatro programas con ficha y duración. El audio no está publicado: la única señal que suena es la de en vivo.
       </p>
-      <div class="hero-actions">
-        <ListenButton />
-      </div>
     </div>
   </header>
   <section class="section">
-    <div class="shell cards">
+    <div class="shell pods">
       {
         podcasts.map((show) => (
           <article class="pod-card" id={show.id}>
+            <img src={show.image} alt="" width="900" height="500" />
             <p class="kicker">{show.host}</p>
             <h2>{show.title}</h2>
             <p>{show.blurb}</p>
-            <div style="margin-top:0.8rem">
+            <div>
               {show.episodes.map((episode) => (
                 <details class="episode">
                   <summary>
@@ -40,7 +36,7 @@ import { formatLongDate } from "../lib/on-air";
                   </summary>
                   <p class="muted">{formatLongDate(`${episode.date}T16:00:00-04:00`)}</p>
                   <p>{episode.summary}</p>
-                  <p class="notice">Pronto en la cabina. Este episodio es de ejemplo y todavía no tiene archivo.</p>
+                  <p class="notice">Sin archivo. Episodio de ejemplo.</p>
                 </details>
               ))}
             </div>

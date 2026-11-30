@@ -1,6 +1,4 @@
 ---
-import ListenButton from "../components/ListenButton.astro";
-import Portrait from "../components/Portrait.astro";
 import Base from "../layouts/Base.astro";
 import { station } from "../config/station";
 import { hosts } from "../data/hosts";
@@ -8,13 +6,15 @@ import { hosts } from "../data/hosts";
 
 <Base
   title="Locutores"
-  description={`Las voces de ${station.name}: mañanas, salsa, urbano, gaita, ranking y la diáspora.`}
+  description={`Locutores de ejemplo de ${station.name}: horarios, ciudades y programas. Los retratos son fotos de archivo.`}
 >
-  <header class="page-hero">
+  <header class="page-head">
     <div class="shell">
-      <p class="kicker">La cabina</p>
+      <p class="kicker">Cabina</p>
       <h1 class="display">Locutores</h1>
-      <p class="lede">Seis voces y una madrugada que no se apaga. Cada quien tiene su hora y su ciudad.</p>
+      <p class="lede">
+        Seis voces con hora fija y una madrugada en rotación. Los retratos no son de estas personas: son fotos de archivo para la maqueta.
+      </p>
     </div>
   </header>
   <section class="section">
@@ -22,21 +22,25 @@ import { hosts } from "../data/hosts";
       {
         hosts.map((host) => (
           <article class="host-card" id={host.id}>
-            <Portrait id={host.id} name={host.name} />
-            <div class="host-top">
-              <p class="kicker">{host.role}</p>
-              <span class="badge">{host.city}</span>
+            <img
+              src={host.photo}
+              alt={host.id === "cabina" ? "Estudio de radio vacío, usado para la madrugada." : `Retrato de archivo usado para ${host.name}. No es la persona real.`}
+              width="800"
+              height="1000"
+            />
+            <div>
+              <div class="host-top">
+                <p class="kicker">{host.role}</p>
+                <span class="badge">{host.city}</span>
+              </div>
+              <h2>{host.aka ? `${host.name}, ${host.aka}` : host.name}</h2>
+              <p><strong>{host.show}</strong> · {host.slot}</p>
+              <p class="muted">{host.bio}</p>
+              <p style="margin-top:0.6rem"><a href="/programacion">Ver la hora en la parrilla</a></p>
             </div>
-            <h2 class="display" style="font-size:2.2rem">{host.aka ? `${host.name}, ${host.aka}` : host.name}</h2>
-            <p><strong>{host.show}</strong> · {host.slot}</p>
-            <p class="muted">{host.bio}</p>
-            <a href="/programacion">Ver su hora en la parrilla</a>
           </article>
         ))
       }
-    </div>
-    <div class="shell hero-actions" style="margin-top:1.5rem">
-      <ListenButton />
     </div>
   </section>
 </Base>

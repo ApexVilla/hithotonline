@@ -16,16 +16,28 @@ const hello = encodeURIComponent(`Hola ${station.name}, quiero dejar un saludo.`
   title="Contacto"
   description={`Escríbele a ${station.name} por WhatsApp, manda un saludo o una dedicatoria. El formulario abre el chat, no guarda datos.`}
 >
-  <header class="page-hero">
+  <header class="page-head">
     <div class="shell">
-      <p class="kicker">Cabina abierta</p>
+      <p class="kicker">Cabina</p>
       <h1 class="display">Contacto</h1>
       <p class="lede">
-        Saludos, dedicatorias y pedidos de tema. El formulario no tiene servidor: arma el mensaje y abre WhatsApp
-        para que lo mandes tú.
+        Saludos, dedicatorias y pedidos. El formulario no guarda nada: abre WhatsApp con el texto listo.
+        El número de abajo es un placeholder.
       </p>
     </div>
   </header>
+  <section class="section" id="comercial" style="padding-top:0">
+    <div class="shell card">
+      <p class="kicker">Pauta</p>
+      <h2 class="display block-title">Anúnciate</h2>
+      <p>
+        Cuñas de 20 y 30 segundos, mención en un programa y presencia en la portada. Pide el media kit a {station.salesEmail}.
+      </p>
+      <p style="margin-top:0.8rem">
+        <a class="btn btn-heat" href={`mailto:${station.salesEmail}`}>Escribir a comercial</a>
+      </p>
+    </div>
+  </section>
   <section class="section">
     <div class="shell contact-grid">
       <form class="form" data-saludo data-whatsapp={station.whatsapp} data-brand={station.name} novalidate>
@@ -74,8 +86,8 @@ const hello = encodeURIComponent(`Hola ${station.name}, quiero dejar un saludo.`
           </a>
           <a class="btn btn-ghost" href={`mailto:${station.email}`}>{station.email}</a>
         </div>
-        <h2 style="margin-top:1.4rem">Redes</h2>
-        <ul class="footer" style="border:0;padding:0.4rem 0 0">
+        <h2 class="display" style="font-size:1.6rem;margin-top:1.4rem">Redes</h2>
+        <ul style="padding-top:0.4rem">
           {
             socials.map(([label, href]) => (
               <li>

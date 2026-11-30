@@ -1,0 +1,31 @@
+---
+import Base from "../layouts/Base.astro";
+import { photoCredits } from "../data/credits";
+import { station } from "../config/station";
+---
+
+<Base title="Créditos fotográficos" description={`Atribución de las fotos usadas en la demo de ${station.name}.`}>
+  <header class="page-head">
+    <div class="shell">
+      <p class="kicker">Archivo</p>
+      <h1 class="display">Créditos</h1>
+      <p class="lede">
+        Las fotos están en el repositorio. Los retratos no identifican a los locutores de la demo.
+      </p>
+    </div>
+  </header>
+  <section class="section">
+    <div class="shell" style="display:grid;gap:0.8rem">
+      {
+        photoCredits.map((item) => (
+          <article class="card">
+            <h2 class="display" style="font-size:1.8rem">{item.use}</h2>
+            <p>{item.source}</p>
+            <p class="muted">{item.license}. {item.note}</p>
+            <p><a href={item.url}>{item.url}</a></p>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+</Base>

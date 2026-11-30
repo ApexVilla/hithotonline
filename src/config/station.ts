@@ -6,18 +6,19 @@
 export const station = {
   name: "HitHotOnline",
   shortName: "HitHot",
-  /** Cómo se parte el wordmark. `heat` lleva el degradado. */
+  /** Cómo se parte el wordmark. `heat` va en el rojo de la marca. */
   wordmark: {
     plain: "Hit",
     heat: "Hot",
     suffix: "Online",
   },
-  tagline: "Los hits más calientes, de Venezuela pal mundo",
+  tagline: "Hits, salsa, gaita y urbano. En vivo desde Caracas.",
   description:
     "La señal digital de los hits para Venezuela y la diáspora. Salsa, gaita, merengue, reggaetón, joropo y pop latino, en vivo desde Caracas.",
   domain: "hithotonline.com",
   url: "https://hithotonline.com",
   email: "hola@hithotonline.com",
+  salesEmail: "comercial@hithotonline.com",
   locale: "es-VE",
   timezone: "America/Caracas",
   timezoneLabel: "VET · UTC−4",
@@ -60,15 +61,16 @@ export const station = {
     { name: "São Paulo", note: "El volumen arriba" },
   ],
   colors: {
-    bg: "#100c0a",
-    elev: "#1b1411",
-    soft: "#2a1d17",
-    ink: "#f6f0e8",
-    muted: "#cbbfb3",
-    heat: "#ff4d2e",
-    gold: "#f0c36a",
-    lagoon: "#3ddec8",
-    line: "rgba(246, 240, 232, 0.14)",
+    bg: "#f4f1ec",
+    elev: "#ffffff",
+    soft: "#e6e0d6",
+    ink: "#141414",
+    muted: "#5c564e",
+    heat: "#e10600",
+    gold: "#8a7340",
+    lagoon: "#141414",
+    line: "rgba(20, 20, 20, 0.12)",
+    mast: "#111111",
   },
 } as const;
 

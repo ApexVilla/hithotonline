@@ -23,6 +23,13 @@ function paint(): void {
     document.querySelectorAll<HTMLElement>("[data-now-blurb]").forEach((el) => {
       el.textContent = slot.show.blurb;
     });
+    document.querySelectorAll<HTMLImageElement>("[data-now-photo]").forEach((el) => {
+      const photo = host?.photo ?? slot.show.image;
+      if (el.getAttribute("src") !== photo) {
+        el.src = photo;
+        el.alt = host ? `Retrato de archivo para ${host.name}` : slot.show.title;
+      }
+    });
   }
   if (upcoming) {
     document.querySelectorAll<HTMLElement>("[data-next-title]").forEach((el) => {
@@ -150,9 +157,53 @@ document.addEventListener("keydown", (event) => {
   document.querySelector("[data-nav-toggle]")?.setAttribute("aria-expanded", "false");
 });
 
+function bindSliders(): void {
+  document.querySelectorAll<HTMLElement>("[data-slider]").forEach((root) => {
+    if (root.dataset.bound === "1") return;
+    root.dataset.bound = "1";
+    const slides = [...root.querySelectorAll<HTMLElement>("[data-slide]")];
+    const dots = [...root.querySelectorAll<HTMLButtonElement>("[data-go]")];
+    if (slides.length === 0) return;
+    let index = 0;
+    let timer = 0;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const show = (next: number) => {
+      index = (next + slides.length) % slides.length;
+      slides.forEach((slide, i) => {
+        const on = i === index;
+        slide.classList.toggle("is-on", on);
+        slide.toggleAttribute("inert", !on);
+        slide.setAttribute("aria-hidden", on ? "false" : "true");
+      });
+      dots.forEach((dot, i) => dot.setAttribute("aria-current", i === index ? "true" : "false"));
+    };
+    const start = () => {
+      window.clearInterval(timer);
+      if (reduced || slides.length < 2) return;
+      timer = window.setInterval(() => show(index + 1), 7000);
+    };
+    root.addEventListener("click", (event) => {
+      const target = event.target;
+      if (!(target instanceof Element)) return;
+      const go = target.closest<HTMLElement>("[data-go]");
+      if (go?.dataset.go) show(Number(go.dataset.go));
+      if (target.closest("[data-prev]")) show(index - 1);
+      if (target.closest("[data-next]")) show(index + 1);
+      start();
+    });
+    root.addEventListener("mouseenter", () => window.clearInterval(timer));
+    root.addEventListener("mouseleave", start);
+    root.addEventListener("focusin", () => window.clearInterval(timer));
+    root.addEventListener("focusout", start);
+    show(slides.findIndex((slide) => slide.classList.contains("is-on")) || 0);
+    start();
+  });
+}
+
 function boot(): void {
   paint();
   bindForm();
+  bindSliders();
 }
 
 boot();

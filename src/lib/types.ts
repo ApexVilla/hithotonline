@@ -10,6 +10,7 @@ export type Show = {
   blurb: string;
   tone: Tone;
   priority: number;
+  image: string;
 };
 
 export type Host = {
@@ -21,6 +22,7 @@ export type Host = {
   show: string;
   slot: string;
   bio: string;
+  photo: string;
 };
 
 export type Story = {
@@ -30,7 +32,8 @@ export type Story = {
   city: string;
   date: string;
   excerpt: string;
-  motif: "avila" | "vinyl" | "stars" | "wave" | "drum" | "city";
+  image: string;
+  imageAlt: string;
   paragraphs: string[];
 };
 
@@ -43,6 +46,7 @@ export type ChartSong = {
   genre: string;
   move: ChartMove;
   weeks: number;
+  cover: string;
 };
 
 export type Episode = {
@@ -58,6 +62,7 @@ export type Podcast = {
   title: string;
   host: string;
   blurb: string;
+  image: string;
   episodes: Episode[];
 };
 
@@ -70,4 +75,5 @@ export type EventItem = {
   time: string;
   region: "ve" | "diaspora";
   blurb: string;
+  image: string;
 };

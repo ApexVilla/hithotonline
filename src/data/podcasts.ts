@@ -6,6 +6,7 @@ export const podcasts: Podcast[] = [
     title: "Cartas desde lejos",
     host: "Andreína Solórzano",
     blurb: "Historias cortas de quien se fue y de quien se quedó esperando el audio. Una ciudad por episodio.",
+    image: "/media/shows/city.jpg",
     episodes: [
       {
         id: "cartas-12",
@@ -38,6 +39,7 @@ export const podcasts: Podcast[] = [
     title: "Candela Hits",
     host: "Mariana Pérez",
     blurb: "La semana en diez temas. Por qué pegó, quién lo pidió y cuál ya está para salir del ranking.",
+    image: "/media/shows/vinyl.jpg",
     episodes: [
       {
         id: "candela-40",
@@ -61,6 +63,7 @@ export const podcasts: Podcast[] = [
     title: "Cuatro y ciudad",
     host: "Cheo Navarro",
     blurb: "Gaita, joropo y las canciones que no necesitan tendencia para quedarse.",
+    image: "/media/shows/guitar.jpg",
     episodes: [
       {
         id: "cuatro-8",
@@ -84,6 +87,7 @@ export const podcasts: Podcast[] = [
     title: "La calle de noche",
     host: "Diego Alvarado",
     blurb: "Urbano, demos y los temas que se prueban con el semáforo en rojo.",
+    image: "/media/shows/nightclub.jpg",
     episodes: [
       {
         id: "calle-15",

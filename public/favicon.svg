@@ -1,23 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="HitHotOnline">
-  <defs>
-    <linearGradient id="heat" x1="8" y1="56" x2="58" y2="8" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#f0c36a"/>
-      <stop offset=".48" stop-color="#ff4d2e"/>
-      <stop offset="1" stop-color="#ff2d6a"/>
-    </linearGradient>
-  </defs>
-  <rect width="64" height="64" rx="16" fill="#140e0c"/>
-  <circle cx="32" cy="32" r="22" fill="none" stroke="url(#heat)" stroke-width="2.2"/>
-  <g fill="#f0c36a">
-    <circle cx="12.3" cy="24.8" r="1.05"/>
-    <circle cx="15.9" cy="18.5" r="1.05"/>
-    <circle cx="21.5" cy="13.8" r="1.15"/>
-    <circle cx="28.4" cy="11.3" r="1.25"/>
-    <circle cx="35.6" cy="11.3" r="1.25"/>
-    <circle cx="42.5" cy="13.8" r="1.15"/>
-    <circle cx="48.1" cy="18.5" r="1.05"/>
-    <circle cx="51.7" cy="24.8" r="1.05"/>
-  </g>
-  <path d="M12 43c4 0 6-9 11-8 5 1 5-10 11-8 6 2 7-8 13-2 3 3 4 8 5 10" fill="none" stroke="url(#heat)" stroke-width="2.4" stroke-linecap="round"/>
-  <path d="M16 48h32" stroke="#3ddec8" stroke-width="1.6" stroke-linecap="round"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" fill="#111111"/>
+  <rect x="12" y="34" width="6" height="18" fill="#e10600"/>
+  <rect x="22" y="22" width="6" height="30" fill="#ffffff"/>
+  <rect x="32" y="12" width="6" height="40" fill="#e10600"/>
+  <rect x="42" y="26" width="6" height="26" fill="#ffffff"/>
 </svg>

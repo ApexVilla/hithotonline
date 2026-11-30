@@ -7,15 +7,14 @@ import { formatLongDate } from "../lib/on-air";
 
 <Base
   title="Eventos"
-  description={`Agenda de ejemplo de ${station.name} en Venezuela y en la diáspora. Las fechas son de muestra.`}
+  description={`Agenda de ejemplo de ${station.name}. Las fechas no están confirmadas.`}
 >
-  <header class="page-hero">
+  <header class="page-head">
     <div class="shell">
       <p class="kicker">Agenda de ejemplo</p>
       <h1 class="display">Eventos</h1>
       <p class="lede">
-        De El Hatillo a Lavapiés, de Barquisimeto a São Paulo. Estas fechas son una maqueta para mostrar la agenda:
-        no reserves todavía, porque la cabina real aún no las confirmó.
+        Fechas de muestra entre Venezuela y la diáspora. No reserves: la cabina todavía no las confirmó.
       </p>
     </div>
   </header>
@@ -30,14 +29,12 @@ import { formatLongDate } from "../lib/on-air";
         {
           events.map((item) => (
             <article class="event-card" data-region-item={item.region}>
+              <img src={item.image} alt="" width="900" height="500" />
               <span class="badge">Ejemplo</span>
-              <p class="event-date">{formatLongDate(item.date)}</p>
+              <p class="kicker">{formatLongDate(item.date)} · {item.time}</p>
               <h2>{item.title}</h2>
-              <p>
-                {item.city} · {item.place}
-              </p>
-              <p class="muted">{item.time}</p>
-              <p>{item.blurb}</p>
+              <p>{item.city} · {item.place}</p>
+              <p class="muted">{item.blurb}</p>
             </article>
           ))
         }

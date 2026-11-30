@@ -1,19 +1,15 @@
 ---
-import ListenButton from "../components/ListenButton.astro";
 import Base from "../layouts/Base.astro";
 import { station } from "../config/station";
 ---
 
 <Base title="Página no encontrada" description={`Esta dirección no existe en ${station.name}.`}>
-  <header class="page-hero">
+  <header class="page-head">
     <div class="shell">
       <p class="kicker">404</p>
-      <h1 class="display">Esta página se fue de parranda</h1>
-      <p class="lede">La dirección no suena. Vuelve al inicio o quédate en la señal, que esa sí está al aire.</p>
-      <div class="hero-actions">
-        <a class="btn btn-ghost" href="/">Volver al inicio</a>
-        <ListenButton />
-      </div>
+      <h1 class="display">Esta página no está en la parrilla</h1>
+      <p class="lede">La dirección no existe. La señal en vivo sigue en la barra de arriba.</p>
+      <p style="margin-top:1rem"><a class="btn btn-dark" href="/">Volver al inicio</a></p>
     </div>
   </header>
 </Base>

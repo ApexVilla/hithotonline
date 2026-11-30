@@ -17,34 +17,49 @@ const socials = [
   <div class="shell footer-grid">
     <div>
       <Logo />
-      <p class="lede" style="margin-top:0.8rem">{station.tagline}</p>
-      <p style="margin-top:0.4rem">{station.domain}</p>
+      <p class="muted" style="margin-top:0.8rem">{station.description}</p>
+      <p style="margin-top:0.6rem">{station.domain}</p>
     </div>
     <div>
-      <h2>Señal</h2>
+      <h2>La emisora</h2>
       <ul>
         {nav.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
       </ul>
     </div>
     <div>
-      <h2>Cabina</h2>
+      <h2>Señal</h2>
+      <ul>
+        <li>Digital · Icecast</li>
+        <li>{station.timezoneLabel}</li>
+        <li>Sin frecuencia FM en esta demo</li>
+        <li><a href="/programacion">Parrilla en hora de Caracas</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Contacto y pauta</h2>
       <ul>
         <li><a href={`mailto:${station.email}`}>{station.email}</a></li>
+        <li><a href={`mailto:${station.salesEmail}`}>{station.salesEmail}</a></li>
         <li>
           <a href={`https://wa.me/${station.whatsapp}`} target="_blank" rel="noopener noreferrer">
             WhatsApp {station.whatsappDisplay}
           </a>
         </li>
+        <li><a href="/contacto#comercial">Anúnciate</a></li>
+        <li><a href="/creditos">Créditos fotográficos</a></li>
         {socials.map(([label, href]) => (
           <li><a href={href} target="_blank" rel="noopener noreferrer">{label}</a></li>
         ))}
       </ul>
     </div>
   </div>
+  <div class="shell cities-inline" style="margin-top:1.2rem">
+    {station.cities.map((city) => <span>{city.name}</span>)}
+  </div>
   <div class="shell fine">
     <p>
-      © {year} {station.name}. Noticias, ranking, podcasts, eventos y saludos de esta demo son contenido de ejemplo.
-      El audio usa un stream público de prueba: cámbialo en la configuración antes de emitir.
+      © {year} {station.name}. Noticias, ranking, podcasts, eventos, saludos y espacios comerciales de esta demo son contenido de ejemplo.
+      El audio es un stream público de prueba. Los retratos son fotos de archivo y no corresponden a los locutores.
     </p>
   </div>
 </footer>

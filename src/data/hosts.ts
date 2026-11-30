@@ -8,7 +8,8 @@ export const hosts: Host[] = [
     city: "Caracas",
     show: "Amanecer Hit",
     slot: "Todos los días · 5:00 a 9:00",
-    bio: "Arranca el día con la voz clara y los hits que te sacan de la cama. Caraqueña, cafecito en mano y cero pena para soltar un chiste antes de que salga el sol por el Ávila.",
+    bio: "Abre de 5 a 9 con la lista de la mañana y el tráfico de la Cota Mil. Caraqueña. El primer bloque es de pedidos; el segundo, de lo que ya está sonando en la calle.",
+    photo: "/media/hosts/valentina.jpg",
   },
   {
     id: "mariana",
@@ -17,7 +18,8 @@ export const hosts: Host[] = [
     city: "Caracas",
     show: "El Ranking",
     slot: "Lunes a jueves, sábado y domingo · 18:00 a 21:00",
-    bio: "Lleva la cuenta de lo que pega en la calle, en el celular y en la cola del mercado. Si un tema subió, ella lo dice primero y te explica por qué no lo puedes sacar de la cabeza.",
+    bio: "Arma el ranking de las 6 con lo que la cabina recibió por WhatsApp y con lo que se repitió en la programación. Si un tema baja, lo dice con el número al lado.",
+    photo: "/media/hosts/mariana.jpg",
   },
   {
     id: "cayayo",
@@ -27,7 +29,8 @@ export const hosts: Host[] = [
     city: "Maracaibo",
     show: "Candela de mediodía",
     slot: "Todos los días · 12:00 a 15:00",
-    bio: "Salsa brava y merengue para bailar aunque estés en la oficina. Maracucho de pura cepa: si no te paraste, dice que la canción no sirvió.",
+    bio: "De mediodía pone salsa brava y merengue, tres horas seguidas. Es de Maracaibo. El viernes cambia el bloque de las 6 por una tanda solo de salsa.",
+    photo: "/media/hosts/cayayo.jpg",
   },
   {
     id: "diego",
@@ -36,7 +39,8 @@ export const hosts: Host[] = [
     city: "Barcelona",
     show: "La Calle",
     slot: "Todos los días · 15:00 a 18:00",
-    bio: "Reggaetón, dembow y lo que suena en la costa. De noche sube la temperatura del dial y deja la cabina abierta para los pedidos que llegan de Miami a São Paulo.",
+    bio: "Lleva La Calle de 3 a 6 y Noche caliente de 9 a 11. Es de Barcelona. Un tema entra si lo piden otra vez; si no, sale de la rotación esa misma semana.",
+    photo: "/media/hosts/diego.jpg",
   },
   {
     id: "andreina",
@@ -45,7 +49,8 @@ export const hosts: Host[] = [
     city: "Valencia / Madrid",
     show: "Cartas de la diáspora",
     slot: "Todos los días · 23:00 a 1:00",
-    bio: "Lee los saludos de quien está lejos y los deja cerquita. Vivió en Madrid, volvió con el acento intacto y la libreta llena de historias de aeropuerto.",
+    bio: "Lee los saludos de las 11. Vivió en Madrid y volvió a Valencia. En el programa entran Bogotá, Miami, Lima, Santiago y São Paulo, con nombre, ciudad y canción.",
+    photo: "/media/hosts/andreina.jpg",
   },
   {
     id: "cheo",
@@ -55,7 +60,8 @@ export const hosts: Host[] = [
     city: "Barquisimeto",
     show: "Gaita y joropo",
     slot: "Sábado 9:00 · Domingo 9:00",
-    bio: "Pone el cuatro, la tambora y el arpa en la programación sin pedir permiso. Los fines de semana, con él, diciembre puede empezar en cualquier mes.",
+    bio: "El sábado abre con gaita y el domingo con joropo y pasaje. Es de Barquisimeto. Alma llanera entra en la parrilla como joropo; Caballo viejo, como pasaje.",
+    photo: "/media/hosts/cheo.jpg",
   },
   {
     id: "cabina",
@@ -64,7 +70,8 @@ export const hosts: Host[] = [
     city: "Caracas",
     show: "Madrugada Hit",
     slot: "Todos los días · 1:00 a 5:00",
-    bio: "Cuando la ciudad baja la voz, la señal sigue. Hits en rotación, sin relleno, para quien maneja de noche o cierra el turno al otro lado del mar.",
+    bio: "De 1 a 5 la señal queda en rotación, sin locutor en vivo. Sirve para la carretera y para el turno de noche.",
+    photo: "/media/shows/studio.jpg",
   },
 ];
 

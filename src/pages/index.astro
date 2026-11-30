@@ -1,76 +1,105 @@
 ---
-import ListenButton from "../components/ListenButton.astro";
-import Portrait from "../components/Portrait.astro";
 import Schedule from "../components/Schedule.astro";
-import StoryArt from "../components/StoryArt.astro";
 import Base from "../layouts/Base.astro";
 import { station } from "../config/station";
 import { charts } from "../data/charts";
 import { events } from "../data/events";
-import { hosts } from "../data/hosts";
+import { hosts, hostById } from "../data/hosts";
 import { news } from "../data/news";
 import { podcasts } from "../data/podcasts";
-import { shoutouts } from "../data/shoutouts";
+import { rotation } from "../data/rotation";
+import { shows } from "../data/shows";
 import { formatLongDate } from "../lib/on-air";
 
+const slideIds = ["amanecer", "candela", "ranking", "cartas"] as const;
+const slides = slideIds.map((id) => {
+  const show = shows.find((item) => item.id === id)!;
+  const host = hostById(show.hostId);
+  return { show, host };
+});
 const faces = hosts.filter((host) => host.id !== "cabina");
-const loop = [...shoutouts, ...shoutouts];
-const cities = [...station.cities, ...station.cities];
+const moveLabel = { up: "Sube", down: "Baja", same: "Igual", new: "Nueva" } as const;
+const kit = encodeURIComponent(`Hola, quiero el media kit de ${station.name}.`);
 ---
 
 <Base radio>
-  <section class="hero">
-    <div class="hero-glow" aria-hidden="true"></div>
-    <div class="stars" aria-hidden="true"></div>
-    <div class="shell hero-grid">
-      <div>
-        <p class="kicker">Señal digital · hora de Venezuela</p>
-        <h1 class="display">Los hits <span class="heat-text">más calientes</span>, de Venezuela pal mundo</h1>
-        <p class="lede">
-          Salsa, gaita, merengue, reggaetón, joropo y pop latino. Una sola cabina para Caracas,
-          Maracaibo, Bogotá, Madrid, Miami, Santiago, Lima y São Paulo.
-        </p>
-        <div class="hero-actions">
-          <ListenButton />
-          <a class="btn btn-ghost" href="/programacion">Ver la programación</a>
-        </div>
-      </div>
-      <aside class="onair" aria-label="Ahora en la cabina">
-        <p class="kicker">En el aire · <span data-clock>--:--</span> <span data-weekday></span></p>
-        <h2 class="display" data-now-title>Sintoniza la señal</h2>
-        <p class="who" data-now-host>HitHotOnline</p>
-        <p class="muted" data-now-blurb>La parrilla está en hora de Venezuela, sin cambio de horario.</p>
-        <div class="track-row">
-          <img data-track-art src="/brand/cover.svg" alt="" width="72" height="72" />
-          <div>
-            <strong data-track-title>Conectando el tema…</strong>
-            <span data-track-artist>{station.name}</span>
-          </div>
-        </div>
-        <p class="muted">Sigue · <span data-next-title>la próxima hora</span> · <span data-next-time></span></p>
-      </aside>
+  <section class="hero-slider" data-slider aria-roledescription="carrusel" aria-label="Programas destacados">
+    <div class="slides">
+      {
+        slides.map(({ show, host }, index) => (
+          <article class:list={["slide", index === 0 && "is-on"]} data-slide aria-hidden={index === 0 ? "false" : "true"}>
+            <img src={show.image} alt="" width="1600" height="900" />
+            <div class="slide-shade" aria-hidden="true"></div>
+            <div class="slide-copy">
+              <div class="shell">
+                <p class="kicker" style="color:#ffb4ae">{show.start}–{show.end} · {host?.name}</p>
+                <h2 class="display">{show.title}</h2>
+                <p>{show.blurb}</p>
+              </div>
+            </div>
+          </article>
+        ))
+      }
     </div>
-    <svg class="avila" viewBox="0 0 1440 220" preserveAspectRatio="none" aria-hidden="true">
-      <path fill="#120d0b" d="M0 220V130C160 130 240 40 420 72c150 34 190-36 340-8 150 28 210-20 360 18 120 30 200 40 320 8v130z"></path>
-      <path fill="#1c1411" d="M0 220V168C220 150 340 110 540 142c180 28 240-30 420 8 160 34 260 10 480-6v76z"></path>
-    </svg>
+    <div class="shell slider-ui">
+      <button type="button" data-prev aria-label="Programa anterior">←</button>
+      {
+        slides.map((item, index) => (
+          <button type="button" data-go={index} aria-current={index === 0 ? "true" : "false"} aria-label={`Ver ${item.show.title}`}>
+            {String(index + 1).padStart(2, "0")}
+          </button>
+        ))
+      }
+      <button type="button" data-next aria-label="Programa siguiente">→</button>
+    </div>
   </section>
 
-  <div class="marquee" aria-hidden="true">
-    <div class="marquee-track">
-      {cities.map((city) => (
-        <span><strong>{city.name}</strong> · {city.note}</span>
-      ))}
-    </div>
-  </div>
-  <p class="sr-only">Se escucha en {station.cities.map((city) => city.name).join(", ")}.</p>
-
   <section class="section">
+    <div class="shell split">
+      <article class="now-panel" aria-label="Programa al aire">
+        <img data-now-photo src="/media/shows/studio.jpg" alt="Cabina de radio" width="900" height="600" />
+        <div class="now-copy">
+          <p class="kicker">Ahora en cabina · <span data-clock>--:--</span> <span data-weekday></span></p>
+          <h1 class="display" data-now-title>Sintoniza</h1>
+          <p data-now-host>{station.name}</p>
+          <p class="muted" data-now-blurb>Hora de Venezuela, sin cambio de horario.</p>
+          <p class="muted" style="margin-top:0.6rem">Sigue <span data-next-title>el próximo bloque</span> a las <span data-next-time></span>.</p>
+        </div>
+      </article>
+      <aside class="play-card" aria-label="Ahora suena y últimas canciones">
+        <h2 class="display">Ahora suena</h2>
+        <ol class="play-list">
+          <li class="is-current">
+            <img data-track-art src="/brand/cover.svg" alt="" width="64" height="64" />
+            <div>
+              <p class="kicker">En el aire</p>
+              <strong data-track-title>Conectando el tema…</strong>
+              <p class="muted" data-track-artist>{station.name}</p>
+            </div>
+            <span class="when">Vivo</span>
+          </li>
+          {
+            rotation.map((item) => (
+              <li>
+                <div>
+                  <strong>{item.title}</strong>
+                  <p class="muted">{item.artist} · ejemplo</p>
+                </div>
+                <span class="when">{item.time}</span>
+              </li>
+            ))
+          }
+        </ol>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
     <div class="shell">
       <div class="section-head">
         <div>
-          <p class="kicker">Hoy en la cabina</p>
-          <h2 class="display">La parrilla, en vivo</h2>
+          <p class="kicker">Hoy · {station.timezoneLabel}</p>
+          <h2 class="display block-title">La parrilla de hoy</h2>
         </div>
         <a class="btn btn-ghost" href="/programacion">Semana completa</a>
       </div>
@@ -82,15 +111,60 @@ const cities = [...station.cities, ...station.cities];
     <div class="shell">
       <div class="section-head">
         <div>
-          <p class="kicker">Ejemplo</p>
-          <h2 class="display">Saludos que cruzan el mar</h2>
+          <p class="kicker">Locutores</p>
+          <h2 class="display block-title">Quién está en la cabina</h2>
         </div>
+        <a class="btn btn-ghost" href="/locutores">Todas las voces</a>
       </div>
-      <div class="marquee">
-        <div class="marquee-track">
-          {loop.map((item) => (
-            <span><strong>{item.city}.</strong> {item.text}</span>
-          ))}
+      <div class="hosts">
+        {
+          faces.slice(0, 3).map((host) => (
+            <a class="host-card" href={`/locutores#${host.id}`}>
+              <img src={host.photo} alt={`Retrato de archivo usado para ${host.name}. No es la persona real.`} width="640" height="800" />
+              <div>
+                <p class="kicker">{host.city}</p>
+                <h3>{host.name}</h3>
+                <p class="muted">{host.show} · {host.slot}</p>
+              </div>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="shell">
+      <div class="section-head">
+        <div>
+          <p class="kicker">Redacción de ejemplo</p>
+          <h2 class="display block-title">Venezuela y la diáspora</h2>
+        </div>
+        <a class="btn btn-ghost" href="/noticias">Todas las notas</a>
+      </div>
+      <div class="news-grid">
+        <a class="news-feature story-card" href={`/noticias/${news[0].slug}`}>
+          <img src={news[0].image} alt={news[0].imageAlt} width="1200" height="750" />
+          <div class="story-body">
+            <span class="badge">Ejemplo</span>
+            <h3>{news[0].title}</h3>
+            <p class="muted">{news[0].city} · {formatLongDate(news[0].date)}</p>
+            <p>{news[0].excerpt}</p>
+          </div>
+        </a>
+        <div class="news-side">
+          {
+            news.slice(1, 4).map((story) => (
+              <a href={`/noticias/${story.slug}`}>
+                <img src={story.image} alt="" width="240" height="180" />
+                <div>
+                  <span class="badge">Ejemplo</span>
+                  <h3>{story.title}</h3>
+                  <p class="muted">{story.city}</p>
+                </div>
+              </a>
+            ))
+          }
         </div>
       </div>
     </div>
@@ -100,125 +174,108 @@ const cities = [...station.cities, ...station.cities];
     <div class="shell">
       <div class="section-head">
         <div>
-          <p class="kicker">Ranking de ejemplo</p>
-          <h2 class="display">Lo que está pegando</h2>
+          <p class="kicker">Ranking de ejemplo · no es medición oficial</p>
+          <h2 class="display block-title">Top 20 Hit Hot</h2>
         </div>
-        <a class="btn btn-ghost" href="/ranking">Ver géneros</a>
+        <a class="btn btn-ghost" href="/ranking">Por género</a>
       </div>
       <ol class="rank">
-        {charts.hot.slice(0, 5).map((song) => (
-          <li>
-            <span class="rank-num">{song.rank}</span>
-            <div>
-              <strong>{song.title}</strong>
-              <p class="muted">{song.artist} · {song.genre}</p>
-            </div>
-            <a href={`/contacto?cancion=${encodeURIComponent(song.title)}&artista=${encodeURIComponent(song.artist)}`}>Pedirla</a>
-          </li>
-        ))}
+        {
+          charts.hot.slice(0, 10).map((song) => (
+            <li>
+              <span class="rank-num">{song.rank}</span>
+              <img src={song.cover} alt="" width="64" height="64" />
+              <div>
+                <strong>{song.title}</strong>
+                <p class="muted">{song.artist} · {song.genre} · {song.weeks} sem.</p>
+              </div>
+              <span class={`move ${song.move}`}>{moveLabel[song.move]}</span>
+            </li>
+          ))
+        }
       </ol>
     </div>
   </section>
 
   <section class="section" style="padding-top:0">
-    <div class="shell">
-      <div class="section-head">
-        <div>
-          <p class="kicker">Locutores</p>
-          <h2 class="display">Las voces de la casa</h2>
-        </div>
-        <a class="btn btn-ghost" href="/locutores">Conocerlos</a>
-      </div>
-      <div class="hosts">
-        {faces.slice(0, 3).map((host) => (
-          <a class="host-card" href={`/locutores#${host.id}`}>
-            <Portrait id={host.id} name={host.name} />
-            <div>
-              <p class="kicker">{host.city}</p>
-              <h3>{host.name}</h3>
-              <p class="muted">{host.show}</p>
-            </div>
-          </a>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <section class="section" style="padding-top:0">
-    <div class="shell">
-      <div class="section-head">
-        <div>
-          <p class="kicker">Contenido de ejemplo</p>
-          <h2 class="display">Desde Venezuela y desde lejos</h2>
-        </div>
-        <a class="btn btn-ghost" href="/noticias">Todas las notas</a>
-      </div>
-      <div class="cards cols-3">
-        {news.slice(0, 3).map((story) => (
-          <a class="story-card" href={`/noticias/${story.slug}`}>
-            <StoryArt motif={story.motif} />
-            <span class="badge">Ejemplo</span>
-            <h3 style="margin-top:0.6rem">{story.title}</h3>
-            <p class="muted">{story.city} · {formatLongDate(story.date)}</p>
-          </a>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <section class="section" style="padding-top:0">
-    <div class="shell contact-grid">
+    <div class="shell two">
       <div>
-        <p class="kicker">On demand</p>
-        <h2 class="display">Para oír cuando puedas</h2>
-        <div class="cards" style="margin-top:1rem">
-          {podcasts.slice(0, 2).map((show) => (
-            <a class="pod-card" href="/podcasts">
-              <h3>{show.title}</h3>
-              <p class="muted">{show.host}</p>
-              <p>{show.blurb}</p>
-            </a>
-          ))}
+        <div class="section-head">
+          <h2 class="display block-title">Podcasts</h2>
+          <a class="btn btn-ghost" href="/podcasts">On demand</a>
+        </div>
+        <div class="pods">
+          {
+            podcasts.slice(0, 2).map((show) => (
+              <a class="pod-card" href="/podcasts">
+                <img src={show.image} alt="" width="800" height="450" />
+                <h3>{show.title}</h3>
+                <p class="muted">{show.host}</p>
+                <p>{show.blurb}</p>
+              </a>
+            ))
+          }
         </div>
       </div>
       <div>
-        <p class="kicker">Agenda de ejemplo</p>
-        <h2 class="display">Donde nos vemos</h2>
-        <div class="events" style="margin-top:1rem">
-          {events.slice(0, 2).map((item) => (
-            <a class="event-card" href="/eventos">
-              <span class="badge">Ejemplo</span>
-              <p class="event-date">{formatLongDate(item.date)}</p>
-              <h3>{item.title}</h3>
-              <p class="muted">{item.city} · {item.place}</p>
-            </a>
-          ))}
+        <div class="section-head">
+          <h2 class="display block-title">Agenda</h2>
+          <a class="btn btn-ghost" href="/eventos">Ver fechas</a>
+        </div>
+        <div class="events">
+          {
+            events.slice(0, 2).map((item) => (
+              <a class="event-card" href="/eventos">
+                <img src={item.image} alt="" width="800" height="450" />
+                <span class="badge">Ejemplo</span>
+                <p class="kicker">{formatLongDate(item.date)}</p>
+                <h3>{item.title}</h3>
+                <p class="muted">{item.city} · {item.place}</p>
+              </a>
+            ))
+          }
         </div>
       </div>
     </div>
   </section>
 
-  <section class="section" style="padding-top:0">
+  <section class="sponsor" id="anunciate">
     <div class="shell">
-      <div class="section-head">
-        <div>
-          <p class="kicker">La audiencia</p>
-          <h2 class="display">Se oye en estos lares</h2>
+      <p class="kicker">Comercial</p>
+      <h2 class="display">Anúnciate con nosotros</h2>
+      <p>
+        Cuñas de 20 y 30 segundos, mención en vivo y un espacio en esta portada. El media kit sale por correo.
+        Los recuadros de abajo son espacios de ejemplo, no anunciantes reales.
+      </p>
+      <div class="slots" aria-hidden="true">
+        <div class="slot">Espacio 01 · ejemplo</div>
+        <div class="slot">Espacio 02 · ejemplo</div>
+        <div class="slot">Espacio 03 · ejemplo</div>
+        <div class="slot">Espacio 04 · ejemplo</div>
+      </div>
+      <a class="btn btn-heat" href={`mailto:${station.salesEmail}?subject=${kit}`}>Pedir el media kit</a>
+    </div>
+  </section>
+
+  <section class="app-band">
+    <div class="shell two">
+      <div>
+        <p class="kicker">En el teléfono</p>
+        <h2 class="display block-title">La misma señal, en la pantalla de inicio</h2>
+        <p class="muted" style="margin-top:0.5rem">
+          No hay app de tienda. En el navegador, agrega {station.name} a la pantalla de inicio: el manifiesto ya está publicado y el audio sigue siendo el de la cabina.
+        </p>
+      </div>
+      <div>
+        <p class="kicker">Redes</p>
+        <div class="socials">
+          <a href={station.socials.instagram}>Instagram</a>
+          <a href={station.socials.tiktok}>TikTok</a>
+          <a href={station.socials.x}>X</a>
+          <a href={station.socials.youtube}>YouTube</a>
+          <a href={station.socials.facebook}>Facebook</a>
+          <a href={`https://wa.me/${station.whatsapp}`}>WhatsApp</a>
         </div>
-      </div>
-      <div class="cities">
-        {station.cities.map((city) => (
-          <article class="city">
-            <strong>{city.name}</strong>
-            <p class="muted">{city.note}</p>
-          </article>
-        ))}
-      </div>
-      <div class="hero-actions" style="margin-top:1.5rem">
-        <a class="btn btn-wa" href={`https://wa.me/${station.whatsapp}?text=${encodeURIComponent(`Hola ${station.name}, quiero dejar un saludo.`)}`} target="_blank" rel="noopener noreferrer">
-          Escribir por WhatsApp
-        </a>
-        <a class="btn btn-ghost" href="/contacto">Manda tu dedicatoria</a>
       </div>
     </div>
   </section>

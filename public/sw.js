@@ -1,4 +1,4 @@
-const CACHE = "hithot-static-v1";
+const CACHE = "hithot-static-v2";
 const PRECACHE = ["/", "/favicon.svg", "/og.png", "/manifest.webmanifest"];
 
 self.addEventListener("install", (event) => {

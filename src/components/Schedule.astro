@@ -39,9 +39,10 @@ const byDay = WEEK.map((day) => ({ day, items: showsForDay(shows, day.id) }));
           {items.map((show) => {
             const host = hostById(show.hostId);
             return (
-              <li data-live-key={`${show.id}-${day.id}`} data-tone={show.tone}>
-                <time datetime={show.start}>{show.start}</time>
+              <li data-live-key={`${show.id}-${day.id}`}>
+                <img src={host?.photo ?? show.image} alt="" width="48" height="48" />
                 <div>
+                  <time datetime={show.start}>{show.start}</time>
                   <a href={`/locutores#${show.hostId}`}>{show.title}</a>
                   <p class="muted">{host?.name}</p>
                 </div>
