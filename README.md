@@ -43,7 +43,7 @@ Tudo que é marca, sinal e cor mora em `src/config/station.ts`.
 
 O manifesto PWA (`/manifest.webmanifest`) e o `astro.config.ts` leem esse mesmo arquivo. Depois de mudar nome, stream ou cor, rode `npm run build` de novo.
 
-O wordmark é um SVG (onda que também sugere o Ávila, oito estrelas e o filete tricolor). O texto do logo sai de `wordmark.plain`, `wordmark.heat` e `wordmark.suffix`.
+O wordmark é um SVG tipográfico: barras de sinal e o texto de `wordmark.plain`, `wordmark.heat` e `wordmark.suffix`.
 
 Para regenerar ícones e a imagem de Open Graph:
 
@@ -73,14 +73,62 @@ O player fica fixo em todas as páginas: play/pause, volume, “en vivo”, equa
 
 Notícias, ranking, podcasts, eventos e saludos são **conteúdo de exemplo**, marcado na interface. Os podcasts ainda não têm arquivo de áudio.
 
-## Deploy
+## Deploy na VPS
 
-Qualquer host de arquivo estático serve o `dist/`:
-
-- Netlify, Cloudflare Pages ou Vercel: comando `npm run build`, pasta de saída `dist`.
-- Nginx ou S3: publique o conteúdo de `dist/` na raiz do domínio.
-- O `site` do Astro já é `https://hithotonline.com`, então canônicos, Open Graph e o sitemap saem com esse domínio.
-
-Inclui `manifest.webmanifest`, ícones e um service worker (`public/sw.js`) para instalar como app. O service worker não intercepta o stream (é outro domínio).
+O `site` do Astro já é `https://hithotonline.com`, então canônicos, Open Graph e o sitemap saem com esse domínio. Inclui `manifest.webmanifest`, ícones e um service worker (`public/sw.js`). O service worker não intercepta o stream (é outro domínio).
 
 Troque o WhatsApp placeholder (`584120000000`) antes de publicar. O formulário de saludos não tem backend: abre o WhatsApp com a mensagem pronta.
+
+Na VPS, com Node 22 e Nginx:
+
+```bash
+sudo mkdir -p /var/www/hithotonline
+sudo git clone https://github.com/ApexVilla/hithotonline.git /opt/hithotonline
+cd /opt/hithotonline
+npm ci
+npm run build
+sudo rsync -a --delete dist/ /var/www/hithotonline/
+```
+
+`/opt/hithotonline` é o clone. `/var/www/hithotonline` é só o `dist/`, o que o Nginx serve.
+
+Atualizações seguintes, a partir de `/opt/hithotonline`:
+
+```bash
+./deploy.sh
+```
+
+O script faz `git pull --ff-only`, `npm ci`, `npm run build` e copia `dist/` para `/var/www/hithotonline`.
+
+Exemplo de server block em `/etc/nginx/sites-available/hithotonline`:
+
+```nginx
+server {
+    listen 80;
+    listen [::]:80;
+    server_name hithotonline.com www.hithotonline.com;
+
+    root /var/www/hithotonline;
+    index index.html;
+
+    location / {
+        try_files $uri $uri/ $uri/index.html =404;
+    }
+
+    location ~* \.(?:css|js|mjs|svg|png|jpg|jpeg|webp|woff2|ico|webmanifest)$ {
+        expires 7d;
+        add_header Cache-Control "public";
+        try_files $uri =404;
+    }
+}
+```
+
+Ative o site e peça o certificado:
+
+```bash
+sudo ln -s /etc/nginx/sites-available/hithotonline /etc/nginx/sites-enabled/hithotonline
+sudo nginx -t && sudo systemctl reload nginx
+sudo certbot --nginx -d hithotonline.com -d www.hithotonline.com
+```
+
+O Certbot reescreve o server block para escutar 443 e redirecionar o HTTP. O DNS de `hithotonline.com` e `www.hithotonline.com` precisa apontar para a VPS antes do `certbot`.
