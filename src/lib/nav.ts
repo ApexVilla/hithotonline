@@ -5,6 +5,7 @@ export const nav = [
   { href: "/ranking", label: "Ranking" },
   { href: "/podcasts", label: "Podcasts" },
   { href: "/eventos", label: "Eventos" },
+  { href: "/patrocinios", label: "Patrocinios" },
   { href: "/contacto", label: "Contacto" },
 ] as const;
 

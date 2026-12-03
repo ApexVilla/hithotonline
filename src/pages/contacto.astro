@@ -2,13 +2,13 @@
 import Base from "../layouts/Base.astro";
 import { station } from "../config/station";
 
-const socials = [
+const socials = ([
   ["Instagram", station.socials.instagram],
   ["TikTok", station.socials.tiktok],
   ["X", station.socials.x],
   ["YouTube", station.socials.youtube],
   ["Facebook", station.socials.facebook],
-] as const;
+] as [string, string][]).filter(([, href]) => href);
 const hello = encodeURIComponent(`Hola ${station.name}, quiero dejar un saludo.`);
 ---
 
@@ -22,7 +22,6 @@ const hello = encodeURIComponent(`Hola ${station.name}, quiero dejar un saludo.`
       <h1 class="display">Contacto</h1>
       <p class="lede">
         Saludos, dedicatorias y pedidos. El formulario no guarda nada: abre WhatsApp con el texto listo.
-        El número de abajo es un placeholder.
       </p>
     </div>
   </header>
@@ -71,21 +70,24 @@ const hello = encodeURIComponent(`Hola ${station.name}, quiero dejar un saludo.`
         <p class="form-note" data-form-ok hidden>
           Listo. Si WhatsApp no se abrió, permite las ventanas emergentes e inténtalo otra vez.
         </p>
+        <p class="form-note">Al enviar aceptas que tu mensaje salga por WhatsApp. Lee la <a href="/privacidad">política de privacidad</a>.</p>
         <button class="btn btn-wa" type="submit">Mandar por WhatsApp</button>
       </form>
       <aside class="card">
         <p class="kicker">Directo</p>
         <h2>WhatsApp de la cabina</h2>
         <p class="muted" style="margin:0.6rem 0 1rem">
-          Número de ejemplo. Cámbialo en la configuración antes de publicar.
+          Escríbenos para saludos, pedidos y publicidad.
         </p>
         <p style="font-family:var(--font-display);font-size:2rem;letter-spacing:-0.03em">{station.whatsappDisplay}</p>
         <div class="hero-actions">
           <a class="btn btn-wa" href={`https://wa.me/${station.whatsapp}?text=${hello}`} target="_blank" rel="noopener noreferrer">
             Abrir WhatsApp
           </a>
-          <a class="btn btn-ghost" href={`mailto:${station.email}`}>{station.email}</a>
+          <a class="btn btn-ghost" style="overflow-wrap:anywhere;text-transform:none" href={`mailto:${station.email}`}>{station.email}</a>
         </div>
+        {socials.length > 0 && (
+          <Fragment>
         <h2 class="display" style="font-size:1.6rem;margin-top:1.4rem">Redes</h2>
         <ul style="padding-top:0.4rem">
           {
@@ -98,6 +100,8 @@ const hello = encodeURIComponent(`Hola ${station.name}, quiero dejar un saludo.`
             ))
           }
         </ul>
+          </Fragment>
+        )}
       </aside>
     </div>
   </section>

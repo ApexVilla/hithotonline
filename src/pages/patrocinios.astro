@@ -1,0 +1,36 @@
+---
+import Base from "../layouts/Base.astro";
+import { station } from "../config/station";
+const wa = `https://wa.me/${station.whatsapp}?text=${encodeURIComponent(`Hola ${station.name}, quiero una propuesta de patrocinio.`)}`;
+---
+
+<Base title="Patrocinios" description="Elige cómo quieres sonar. Te enviamos una propuesta a la medida, sin compromiso hasta que la apruebes por escrito.">
+  <header class="page-head">
+    <div class="shell">
+      <p class="kicker">Comercial</p>
+      <h1 class="display">Patrocinios</h1>
+      <p class="lede">Elige cómo quieres sonar. Te enviamos una propuesta a la medida, sin compromiso hasta que la apruebes por escrito.</p>
+    </div>
+  </header>
+  <section class="section">
+    <div class="shell cards cols-3">
+      <article class="card"><h2>Cuña grabada</h2><p style="margin-top:0.5rem">Tu anuncio en audio, emitido en los bloques comerciales con la frecuencia que elijas.</p></article>
+      <article class="card"><h2>Mención en vivo</h2><p style="margin-top:0.5rem">El locutor presenta tu marca al aire, con su propia voz y en el tono del programa.</p></article>
+      <article class="card"><h2>Patrocinio de programa</h2><p style="margin-top:0.5rem">Tu marca presenta un programa o una franja: apertura, cierre y menciones durante la emisión.</p></article>
+      <article class="card"><h2>Marca en el reproductor</h2><p style="margin-top:0.5rem">Presencia visual de tu marca en el reproductor en vivo y en este sitio, con enlace a tu página.</p></article>
+      <article class="card"><h2>Contenido de marca</h2><p style="margin-top:0.5rem">Un segmento o una entrevista sobre tu negocio, producido junto contigo e identificado como patrocinado.</p></article>
+      <article class="card"><h2>Eventos y lanzamientos</h2><p style="margin-top:0.5rem">Cobertura y promoción de tu evento, apertura o lanzamiento, antes y durante la fecha.</p></article>
+    </div>
+  </section>
+  <section class="section">
+    <div class="shell card">
+      <h2 class="display block-title">Cómo funciona</h2>
+      <p>1. Nos cuentas tu objetivo, fechas y presupuesto aproximado.</p>
+      <p>2. Recibes la propuesta por escrito: formatos, salidas, horarios, valor total y forma de pago.</p>
+      <p>3. Apruebas y sales al aire. Este sitio no cobra ni pide datos de pago.</p>
+      <p>Cambios, cancelación y reembolsos se rigen por lo acordado en cada propuesta. Ver los <a href="/terminos">términos de uso</a>.</p>
+      <p style="margin-top:0.8rem"><a class="btn btn-wa" href={wa} target="_blank" rel="noopener noreferrer">Pedir propuesta por WhatsApp</a></p>
+      <p style="margin-top:0.6rem">O escribe a <a href={`mailto:${station.salesEmail}`}>{station.salesEmail}</a></p>
+    </div>
+  </section>
+</Base>

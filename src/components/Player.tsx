@@ -394,6 +394,7 @@ export default function Player() {
           <button
             type="button"
             className="cover-btn"
+            aria-label="Detalles del reproductor"
             aria-expanded={expanded}
             aria-controls="player-sheet"
             onClick={() => setExpanded((open) => !open)}

@@ -23,7 +23,7 @@ const byDay = WEEK.map((day) => ({ day, items: showsForDay(shows, day.id) }));
       el.setAttribute("data-today", day);
     })();
   </script>
-  <div class="day-tabs" role="tablist" aria-label="Día de la semana">
+  <div class="day-tabs" role="group" aria-label="Día de la semana">
     {
       WEEK.map((day) => (
         <button type="button" data-pick-day={day.id} aria-pressed="false">

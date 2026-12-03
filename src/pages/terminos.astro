@@ -1,0 +1,30 @@
+---
+import Base from "../layouts/Base.astro";
+import { station } from "../config/station";
+const wa = `https://wa.me/${station.whatsapp}?text=${encodeURIComponent(`Hola ${station.name}, quiero una propuesta de patrocinio.`)}`;
+---
+
+<Base title="Términos de uso" description="Condiciones de uso del sitio, de la señal en vivo y reglas generales para patrocinadores.">
+  <header class="page-head">
+    <div class="shell">
+      <p class="kicker">Legal</p>
+      <h1 class="display">Términos de uso</h1>
+      <p class="lede">Condiciones de uso del sitio, de la señal en vivo y reglas generales para patrocinadores.</p>
+    </div>
+  </header>
+  <section class="section">
+    <div class="shell card">
+      <p>Vigente desde el {station.legal.vigencia}.</p>
+      <h2 style="margin-top:1.2rem">Quiénes somos</h2>
+      <p style="margin-top:0.4rem">{station.name} es operada por <strong>{station.legal.titular}</strong>, RIF {station.legal.rif}, {station.legal.ciudad}, estado {station.legal.estado}, Venezuela. Al usar el sitio aceptas estos términos.</p>
+      <h2 style="margin-top:1.2rem">Uso de la señal</h2>
+      <p style="margin-top:0.4rem">Escuchar es gratis y sin registro. La señal es para uso personal: no se permite retransmitirla ni grabarla para redistribuirla sin autorización escrita. Depende de internet y de proveedores externos, por lo que puede tener cortes.</p>
+      <h2 style="margin-top:1.2rem">Propiedad intelectual</h2>
+      <p style="margin-top:0.4rem">La marca, el diseño y los textos pertenecen a su titular. Las canciones y demás obras pertenecen a sus autores y titulares de derechos.</p>
+      <h2 style="margin-top:1.2rem">Patrocinios y publicidad</h2>
+      <p style="margin-top:0.4rem">La página de patrocinios es informativa. Cada campaña se rige por la propuesta aprobada por escrito, con formatos, fechas, valor, forma de pago y reglas de cambio, cancelación y reembolso. Este sitio no cobra pagos. No emitimos publicidad ilegal, engañosa o discriminatoria, y el contenido patrocinado se identifica como tal.</p>
+      <h2 style="margin-top:1.2rem">Ley aplicable</h2>
+      <p style="margin-top:0.4rem">Estos términos se rigen por las leyes de la República Bolivariana de Venezuela. Dudas: WhatsApp {station.whatsappDisplay} o correo a <a href={`mailto:${station.email}`}>{station.email}</a>.</p>
+    </div>
+  </section>
+</Base>

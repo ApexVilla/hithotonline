@@ -244,7 +244,7 @@ const kit = encodeURIComponent(`Hola, quiero el media kit de ${station.name}.`);
       <p class="kicker">Comercial</p>
       <h2 class="display">Anúnciate con nosotros</h2>
       <p>
-        Cuñas de 20 y 30 segundos, mención en vivo y un espacio en esta portada. El media kit sale por correo.
+        Cuñas de 20 y 30 segundos, mención en vivo y un espacio en esta portada. <a href="/patrocinios" style="text-decoration:underline">Mira los formatos de patrocinio</a>.
         Los recuadros de abajo son espacios de ejemplo, no anunciantes reales.
       </p>
       <div class="slots" aria-hidden="true">
@@ -267,13 +267,13 @@ const kit = encodeURIComponent(`Hola, quiero el media kit de ${station.name}.`);
         </p>
       </div>
       <div>
-        <p class="kicker">Redes</p>
+        <p class="kicker">Contacto</p>
         <div class="socials">
-          <a href={station.socials.instagram}>Instagram</a>
-          <a href={station.socials.tiktok}>TikTok</a>
-          <a href={station.socials.x}>X</a>
-          <a href={station.socials.youtube}>YouTube</a>
-          <a href={station.socials.facebook}>Facebook</a>
+          {station.socials.instagram && <a href={station.socials.instagram}>Instagram</a>}
+          {station.socials.tiktok && <a href={station.socials.tiktok}>TikTok</a>}
+          {station.socials.x && <a href={station.socials.x}>X</a>}
+          {station.socials.youtube && <a href={station.socials.youtube}>YouTube</a>}
+          {station.socials.facebook && <a href={station.socials.facebook}>Facebook</a>}
           <a href={`https://wa.me/${station.whatsapp}`}>WhatsApp</a>
         </div>
       </div>

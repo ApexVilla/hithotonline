@@ -22,7 +22,7 @@ const moveLabel = { up: "Sube", down: "Baja", same: "Igual", new: "Nueva" } as c
   </header>
   <section class="section">
     <div class="shell" data-charts data-genre="hot">
-      <div class="chips" role="tablist" aria-label="Género">
+      <div class="chips" role="group" aria-label="Género">
         {
           genres.map((genre) => (
             <button type="button" data-pick-genre={genre.id} aria-pressed={genre.id === "hot" ? "true" : "false"}>

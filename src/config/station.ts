@@ -12,13 +12,13 @@ export const station = {
     heat: "Hot",
     suffix: "Online",
   },
-  tagline: "Hits, salsa, gaita y urbano. En vivo desde Caracas.",
+  tagline: "Hits, salsa, gaita y urbano. En vivo desde Ciudad Guayana.",
   description:
-    "La señal digital de los hits para Venezuela y la diáspora. Salsa, gaita, merengue, reggaetón, joropo y pop latino, en vivo desde Caracas.",
+    "La señal digital de los hits para Venezuela y la diáspora. Salsa, gaita, merengue, reggaetón, joropo y pop latino, en vivo desde Ciudad Guayana.",
   domain: "hithotonline.com",
   url: "https://hithotonline.com",
-  email: "hola@hithotonline.com",
-  salesEmail: "comercial@hithotonline.com",
+  email: "wladimircova41@gmail.com",
+  salesEmail: "wladimircova41@gmail.com",
   locale: "es-VE",
   timezone: "America/Caracas",
   timezoneLabel: "VET · UTC−4",
@@ -38,15 +38,23 @@ export const station = {
     /** Busca carátula en iTunes cuando el stream no trae imagen. */
     artwork: "itunes" as "itunes" | "none",
   },
-  /** Solo dígitos, con código de país. Placeholder: cámbialo. */
-  whatsapp: "584120000000",
-  whatsappDisplay: "+58 412-000-0000",
+  /** Solo dígitos, con código de país. */
+  whatsapp: "584148542470",
+  whatsappDisplay: "+58 414-854-2470",
+  legal: {
+    titular: "Wladimir Cova",
+    rif: "V-15185617-5",
+    ciudad: "Ciudad Guayana",
+    estado: "Bolívar",
+    vigencia: "3 de diciembre de 2026",
+  },
+  /** Redes: aún no existen. Un campo vacío no se muestra. */
   socials: {
-    instagram: "https://instagram.com/hithotonline",
-    tiktok: "https://www.tiktok.com/@hithotonline",
-    x: "https://x.com/hithotonline",
-    youtube: "https://youtube.com/@hithotonline",
-    facebook: "https://facebook.com/hithotonline",
+    instagram: "",
+    tiktok: "",
+    x: "",
+    youtube: "",
+    facebook: "",
   },
   cities: [
     { name: "Caracas", note: "Desde el Ávila" },
