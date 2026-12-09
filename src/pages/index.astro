@@ -5,53 +5,32 @@ import Base from "../layouts/Base.astro";
 import { station } from "../config/station";
 import { charts } from "../data/charts";
 import { events } from "../data/events";
-import { hosts, hostById } from "../data/hosts";
 import { news } from "../data/news";
 import { podcasts } from "../data/podcasts";
-import { rotation } from "../data/rotation";
-import { shows } from "../data/shows";
 import { formatLongDate } from "../lib/on-air";
 
-const slideIds = ["amanecer", "candela", "ranking", "cartas"] as const;
-const slides = slideIds.map((id) => {
-  const show = shows.find((item) => item.id === id)!;
-  const host = hostById(show.hostId);
-  return { show, host };
-});
-const faces = hosts.filter((host) => host.id !== "cabina");
 const moveLabel = { up: "Sube", down: "Baja", same: "Igual", new: "Nueva" } as const;
 const kit = encodeURIComponent(`Hola, quiero el media kit de ${station.name}.`);
 ---
 
 <Base radio>
-  <section class="hero-slider" data-slider aria-roledescription="carrusel" aria-label="Programas destacados">
+  <section class="hero-slider" aria-label={station.name}>
     <div class="slides">
-      {
-        slides.map(({ show, host }, index) => (
-          <article class:list={["slide", index === 0 && "is-on"]} data-slide aria-hidden={index === 0 ? "false" : "true"}>
-            <img src={show.image} alt="" width="1600" height="900" />
-            <div class="slide-shade" aria-hidden="true"></div>
-            <div class="slide-copy">
-              <div class="shell">
-                <p class="kicker" style="color:#ffb4ae">{show.start}–{show.end} · {host?.name}</p>
-                <p class="display slide-title">{show.title}</p>
-                <p>{show.blurb}</p>
-              </div>
+      <article class="slide is-on">
+        <img src="/media/shows/studio.jpg" alt="" width="1600" height="900" />
+        <div class="slide-shade" aria-hidden="true"></div>
+        <div class="slide-copy">
+          <div class="shell">
+            <p class="kicker" style="color:#ffb4ae">Radio online · {station.legal.ciudad}, Venezuela</p>
+            <p class="display slide-title">{station.name}</p>
+            <p>{station.tagline}</p>
+            <div class="arcade-wrap">
+              <ListenButton variant="arcade" />
+              <p class="arcade-hint">Aprieta el botón para escuchar la radio</p>
             </div>
-          </article>
-        ))
-      }
-    </div>
-    <div class="shell slider-ui">
-      <button type="button" data-prev aria-label="Programa anterior">←</button>
-      {
-        slides.map((item, index) => (
-          <button type="button" data-go={index} aria-current={index === 0 ? "true" : "false"} aria-label={`Ver ${item.show.title}`}>
-            {String(index + 1).padStart(2, "0")}
-          </button>
-        ))
-      }
-      <button type="button" data-next aria-label="Programa siguiente">→</button>
+          </div>
+        </div>
+      </article>
     </div>
   </section>
 
@@ -70,14 +49,13 @@ const kit = encodeURIComponent(`Hola, quiero el media kit de ${station.name}.`);
 
   <section class="section">
     <div class="shell split">
-      <article class="now-panel" aria-label="Programa al aire">
-        <img data-now-photo src="/media/shows/studio.jpg" alt="Cabina de radio" width="900" height="600" />
+      <article class="now-panel" aria-label="Al aire ahora">
+        <img src="/media/shows/studio.jpg" alt="" width="900" height="600" />
         <div class="now-copy">
-          <p class="kicker">Ahora en cabina · <span data-clock>--:--</span> <span data-weekday></span></p>
-          <h2 class="display" data-now-title>Sintoniza</h2>
-          <p data-now-host>{station.name}</p>
-          <p class="muted" data-now-blurb>Hora de Venezuela, sin cambio de horario.</p>
-          <p class="muted" style="margin-top:0.6rem">Sigue <span data-next-title>el próximo bloque</span> a las <span data-next-time></span>.</p>
+          <p class="kicker">Al aire ahora · <span data-clock>--:--</span> <span data-weekday></span></p>
+          <h2 class="display" data-onair-title>{station.name}</h2>
+          <p data-onair-host>Consultando la señal…</p>
+          <p class="muted" style="margin-top:0.6rem">Programa en vivo: de 6:00 pm a 10:00 pm, hora de Venezuela.</p>
         </div>
       </article>
       <aside class="play-card" aria-label="Ahora suena y últimas canciones">
@@ -92,58 +70,10 @@ const kit = encodeURIComponent(`Hola, quiero el media kit de ${station.name}.`);
             </div>
             <span class="when">Vivo</span>
           </li>
-          {
-            rotation.map((item) => (
-              <li>
-                <div>
-                  <strong>{item.title}</strong>
-                  <p class="muted">{item.artist} · ejemplo</p>
-                </div>
-                <span class="when">{item.time}</span>
-              </li>
-            ))
-          }
         </ol>
+        <h3 style="margin-top:1rem">Sonó antes</h3>
+        <ol class="recent" data-recent></ol>
       </aside>
-    </div>
-  </section>
-
-  <section class="section" style="padding-top:0">
-    <div class="shell">
-      <div class="section-head">
-        <div>
-          <p class="kicker">Hoy · {station.timezoneLabel}</p>
-          <h2 class="display block-title">La parrilla de hoy</h2>
-        </div>
-        <a class="btn btn-ghost" href="/programacion">Semana completa</a>
-      </div>
-      <Schedule variant="today" />
-    </div>
-  </section>
-
-  <section class="section" style="padding-top:0">
-    <div class="shell">
-      <div class="section-head">
-        <div>
-          <p class="kicker">Locutores</p>
-          <h2 class="display block-title">Quién está en la cabina</h2>
-        </div>
-        <a class="btn btn-ghost" href="/locutores">Todas las voces</a>
-      </div>
-      <div class="hosts">
-        {
-          faces.slice(0, 3).map((host) => (
-            <a class="host-card" href={`/locutores#${host.id}`}>
-              <img src={host.photo} alt={`Retrato de archivo usado para ${host.name}. No es la persona real.`} width="640" height="800" />
-              <div>
-                <p class="kicker">{host.city}</p>
-                <h3>{host.name}</h3>
-                <p class="muted">{host.show} · {host.slot}</p>
-              </div>
-            </a>
-          ))
-        }
-      </div>
     </div>
   </section>
 

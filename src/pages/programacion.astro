@@ -6,15 +6,14 @@ import { station } from "../config/station";
 
 <Base
   title="Programación"
-  description={`Parrilla semanal de ${station.name} en hora de Venezuela, ${station.timezoneLabel}.`}
+  description={`Programación de ${station.name} en hora de Venezuela, ${station.timezoneLabel}.`}
 >
   <header class="page-head">
     <div class="shell">
       <p class="kicker">Hora de Venezuela · <span data-clock>--:--</span></p>
       <h1 class="display">Programación</h1>
       <p class="lede">
-        Lunes a domingo, en {station.timezoneLabel}. Madrid y Lima oyen la misma cabina, en hora de Caracas.
-        El bloque de ahora lleva la marca «Al aire». Si dos programas coinciden, queda el de mayor prioridad: el viernes a las 6 es salsa, no el ranking.
+        Hora de Venezuela, {station.timezoneLabel}. El programa en vivo va de 6:00 pm a 10:00 pm. El resto del tiempo, y los días sin programa en vivo, la radio suena con música programada. El bloque de ahora lleva la marca «Al aire».
       </p>
     </div>
   </header>

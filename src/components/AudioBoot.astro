@@ -48,8 +48,13 @@ import { station } from "../config/station";
         if (!target || !target.closest) return;
         if (!target.closest("[data-listen]")) return;
         window.__hithotEnsureGraph();
+        if (!audio.paused) {
+          if (target.closest("[data-toggle]")) audio.pause();
+          return;
+        }
+        // Tras un corte se pide la señal de nuevo.
         if (!audio.getAttribute("src")) audio.src = streamUrl;
-        if (!audio.paused) return;
+        else if (audio.error || audio.ended) audio.src = streamUrl + "?r=" + Date.now();
         var pending = audio.play();
         if (pending && pending.catch) pending.catch(function () {});
       },

@@ -23,7 +23,7 @@ export const posts: Post[] = [
       {
         heading: "Escuchar desde el navegador",
         paragraphs: [
-          "Entra en hithotonline.com y toca el botón «En vivo». La señal suena en el mismo navegador: no hace falta descargar una aplicación ni crear una cuenta.",
+          "Entra en hithotonline.com y toca el botón rojo «Escuchar». La señal suena en el mismo navegador: no hace falta descargar una aplicación ni crear una cuenta.",
           "HitHotOnline transmite solo por internet, sin frecuencia FM, así que puedes oírla desde Ciudad Guayana o desde cualquier país con conexión.",
         ],
       },

@@ -103,13 +103,15 @@ async function artworkFor(artist: string, title: string, provided?: string): Pro
 
 const artCache = new Map<string, string>();
 
-async function readMetadata(): Promise<{ current: Track; recent: Track[] } | null> {
+async function readMetadata(): Promise<{ current: Track; recent: Track[]; live?: string } | null> {
   if (station.stream.metadataFormat === "none" || !station.stream.metadataUrl) return null;
   const res = await fetch(station.stream.metadataUrl);
   if (!res.ok) return null;
   const data: unknown = await res.json();
   if (station.stream.metadataFormat === "azuracast") {
     const root = asRecord(data);
+    const liveInfo = asRecord(root?.live);
+    const live = liveInfo?.is_live === true ? String(liveInfo.streamer_name || station.name) : "";
     const toTrack = async (entry: unknown): Promise<Track | null> => {
       const row = asRecord(entry);
       const song = asRecord(row?.song);
@@ -127,7 +129,7 @@ async function readMetadata(): Promise<{ current: Track; recent: Track[] } | nul
     if (!current) return null;
     const history = Array.isArray(root?.song_history) ? root.song_history.slice(0, 5) : [];
     const recent = (await Promise.all(history.map(toTrack))).filter((item): item is Track => item !== null);
-    return { current, recent };
+    return { current, recent, live };
   }
   if (station.stream.metadataFormat === "somafm") {
     const songs = asRecord(data)?.songs;
@@ -178,6 +180,8 @@ export default function Player() {
   const [volume, setVolume] = useState(0.9);
   const [track, setTrack] = useState<Track>(fallback);
   const [recent, setRecent] = useState<Track[]>([]);
+  /** Nombre del locutor al micrófono; "" si suena la música programada; null si aún no se sabe. */
+  const [live, setLive] = useState<string | null>(null);
 
   useEffect(() => {
     const audio = window.__hithotAudio;
@@ -264,6 +268,7 @@ export default function Player() {
         if (!stop && next) {
           setTrack(next.current);
           setRecent(next.recent);
+          setLive(next.live ?? "");
         }
       } catch {
         /* la señal sigue aunque falle la carátula */
@@ -272,7 +277,7 @@ export default function Player() {
     void pull();
     const timer = window.setInterval(() => {
       if (document.visibilityState === "visible") void pull();
-    }, 25000);
+    }, 15000);
     return () => {
       stop = true;
       window.clearInterval(timer);
@@ -305,7 +310,9 @@ export default function Player() {
     const sync = () => {
       const playing = status === "playing" || status === "loading";
       document.querySelectorAll<HTMLElement>("[data-listen-label]").forEach((el) => {
-        el.textContent = playing ? "Oyendo en vivo" : "Escuchar en vivo";
+        el.textContent = playing
+          ? (el.dataset.playingLabel ?? "Oyendo en vivo")
+          : (el.dataset.idleLabel ?? "Escuchar en vivo");
         el.closest("[data-listen]")?.classList.toggle("is-playing", playing);
       });
       document.querySelectorAll<HTMLElement>("[data-track-title]").forEach((el) => {
@@ -316,6 +323,27 @@ export default function Player() {
       });
       document.querySelectorAll<HTMLImageElement>("[data-track-art]").forEach((el) => {
         if (el.getAttribute("src") !== track.art) el.src = track.art;
+      });
+      if (live !== null) {
+        document.querySelectorAll<HTMLElement>("[data-onair-title]").forEach((el) => {
+          el.textContent = live ? "En vivo" : "Música programada";
+        });
+        document.querySelectorAll<HTMLElement>("[data-onair-host]").forEach((el) => {
+          el.textContent = live ? `con ${live}` : station.name;
+        });
+      }
+      document.querySelectorAll<HTMLElement>("[data-recent]").forEach((list) => {
+        list.replaceChildren(
+          ...recent.slice(0, 4).map((item) => {
+            const row = document.createElement("li");
+            const name = document.createElement("span");
+            name.textContent = `${item.title} · ${item.artist}`;
+            const when = document.createElement("span");
+            when.textContent = ago(item.playedAt);
+            row.append(name, when);
+            return row;
+          }),
+        );
       });
       if ("mediaSession" in navigator) {
         navigator.mediaSession.metadata = new MediaMetadata({
@@ -330,7 +358,7 @@ export default function Player() {
     sync();
     document.addEventListener("astro:page-load", sync);
     return () => document.removeEventListener("astro:page-load", sync);
-  }, [status, track]);
+  }, [status, track, recent, live]);
 
   /** Dirección nueva en cada reconexión, para que el navegador no reuse la cortada. */
   function freshUrl(): string {
@@ -393,7 +421,7 @@ export default function Player() {
     }
   }
 
-  const playLabel = status === "playing" || status === "loading" ? "Pausar la señal" : "Reproducir la señal en vivo";
+  const playLabel = status === "playing" || status === "loading" ? "Pausar la radio" : "Escuchar la radio en vivo";
 
   return (
     <section className="player" aria-label="Reproductor en vivo">
@@ -473,10 +501,11 @@ export default function Player() {
           </button>
           <div className="player-meta">
             <p className={`live-pill ${status}`}>{labels[status]}</p>
+            {live ? <span className="player-live"> {live} en vivo</span> : null}
             <p className="player-title">{track.title}</p>
             <p className="player-artist">{track.artist}</p>
           </div>
-          <button type="button" className="play-btn" onClick={() => void toggle()} aria-label={playLabel}>
+          <button type="button" className={`arcade play-btn${status === "playing" || status === "loading" ? " is-playing" : ""}`} onClick={() => void toggle()} aria-label={playLabel}>
             {status === "playing" || status === "loading" ? (
               <svg viewBox="0 0 24 24" aria-hidden="true">
                 <path fill="currentColor" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" />
@@ -486,6 +515,7 @@ export default function Player() {
                 <path fill="currentColor" d="M8 5.5v13l11-6.5z" />
               </svg>
             )}
+            <span>{status === "playing" || status === "loading" ? "Pausar" : "Escuchar"}</span>
           </button>
           <label className="vol vol-desktop">
             <span className="sr-only">Volumen</span>

@@ -6,15 +6,13 @@ import { hosts } from "../data/hosts";
 
 <Base
   title="Locutores"
-  description={`Locutores de ejemplo de ${station.name}: horarios, ciudades y programas. Los retratos son fotos de archivo.`}
+  description={`Quién transmite en ${station.name}: Wladimir Cova en vivo desde Ciudad Guayana, de 6:00 pm a 10:00 pm.`}
 >
   <header class="page-head">
     <div class="shell">
       <p class="kicker">Cabina</p>
       <h1 class="display">Locutores</h1>
-      <p class="lede">
-        Seis voces con hora fija y una madrugada en rotación. Los retratos no son de estas personas: son fotos de archivo para la maqueta.
-      </p>
+      <p class="lede">Wladimir Cova está al micrófono. El resto del tiempo la radio suena con música programada.</p>
     </div>
   </header>
   <section class="section">
@@ -24,7 +22,7 @@ import { hosts } from "../data/hosts";
           <article class="host-card" id={host.id}>
             <img
               src={host.photo}
-              alt={host.id === "cabina" ? "Estudio de radio vacío, usado para la madrugada." : `Retrato de archivo usado para ${host.name}. No es la persona real.`}
+              alt=""
               width="800"
               height="1000"
             />
@@ -35,8 +33,7 @@ import { hosts } from "../data/hosts";
               </div>
               <h2>{host.aka ? `${host.name}, ${host.aka}` : host.name}</h2>
               <p><strong>{host.show}</strong> · {host.slot}</p>
-              <p class="muted">{host.bio}</p>
-              <p style="margin-top:0.6rem"><a href="/programacion">Ver la hora en la parrilla</a></p>
+              <p style="margin-top:0.6rem"><a href="/programacion">Ver la programación</a></p>
             </div>
           </article>
         ))

@@ -18,16 +18,16 @@ function paint(): void {
       el.textContent = slot.show.title;
     });
     document.querySelectorAll<HTMLElement>("[data-now-host]").forEach((el) => {
-      el.textContent = host ? `con ${host.name}` : "";
+      el.textContent = host && host.id !== "cabina" ? `con ${host.name}` : station.name;
     });
     document.querySelectorAll<HTMLElement>("[data-now-blurb]").forEach((el) => {
       el.textContent = slot.show.blurb;
     });
     document.querySelectorAll<HTMLImageElement>("[data-now-photo]").forEach((el) => {
-      const photo = host?.photo ?? slot.show.image;
+      const photo = slot.show.image;
       if (el.getAttribute("src") !== photo) {
         el.src = photo;
-        el.alt = host ? `Retrato de archivo para ${host.name}` : slot.show.title;
+        el.alt = "";
       }
     });
   }
