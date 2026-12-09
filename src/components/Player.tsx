@@ -183,24 +183,57 @@ export default function Player() {
     const audio = window.__hithotAudio;
     if (!audio) return;
     setVolume(audio.volume);
+    // Si la señal en vivo se corta, vuelve a conectar sola (hasta 8 intentos).
+    let tries = 0;
+    let timer: number | undefined;
+    const cancel = () => {
+      window.clearTimeout(timer);
+      timer = undefined;
+    };
+    const schedule = (wait = Math.min(1000 * 2 ** tries, 15000)) => {
+      if (timer !== undefined) return;
+      if (tries >= 8) {
+        setStatus("error");
+        return;
+      }
+      timer = window.setTimeout(() => {
+        timer = undefined;
+        tries += 1;
+        setStatus("loading");
+        audio.src = freshUrl();
+        audio.play().catch(() => schedule());
+      }, wait);
+    };
     const onPlaying = () => {
+      cancel();
+      tries = 0;
+      tried.current = false;
       heard.current = true;
       setStatus("playing");
     };
     const onPause = () => {
+      // Una caída también dispara "pause": solo se cancela si la pausa es del oyente.
+      if (!audio.ended && !audio.error) cancel();
       if (heard.current) setStatus("paused");
     };
     const onWaiting = () => {
-      if (!audio.paused) setStatus("loading");
+      if (audio.paused) return;
+      setStatus("loading");
+      if (heard.current) schedule(10000);
+    };
+    const onEnded = () => {
+      if (heard.current) schedule(1000);
     };
     const onError = () => {
       if (!audio.getAttribute("src")) return;
-      void failover();
+      if (heard.current) schedule();
+      else void failover();
     };
     audio.addEventListener("playing", onPlaying);
     audio.addEventListener("pause", onPause);
     audio.addEventListener("waiting", onWaiting);
     audio.addEventListener("error", onError);
+    audio.addEventListener("ended", onEnded);
     if (!audio.paused && audio.currentTime > 0) {
       heard.current = true;
       setStatus("playing");
@@ -216,6 +249,8 @@ export default function Player() {
       audio.removeEventListener("pause", onPause);
       audio.removeEventListener("waiting", onWaiting);
       audio.removeEventListener("error", onError);
+      audio.removeEventListener("ended", onEnded);
+      cancel();
     };
     // failover and start are stable enough for the session; listeners bind once.
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -297,6 +332,11 @@ export default function Player() {
     return () => document.removeEventListener("astro:page-load", sync);
   }, [status, track]);
 
+  /** Dirección nueva en cada reconexión, para que el navegador no reuse la cortada. */
+  function freshUrl(): string {
+    return `${station.stream.url}?r=${Date.now()}`;
+  }
+
   async function start(url: string): Promise<void> {
     const audio = window.__hithotAudio;
     if (!audio) return;
@@ -329,7 +369,8 @@ export default function Player() {
       audio.pause();
       return;
     }
-    const url = statusRef.current === "error" || !audio.src ? station.stream.url : audio.src;
+    const broken = audio.ended || Boolean(audio.error) || statusRef.current === "error";
+    const url = broken ? freshUrl() : audio.src || station.stream.url;
     if (statusRef.current === "error") tried.current = false;
     try {
       await start(url);
