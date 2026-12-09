@@ -653,3 +653,5 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   .header-listen { display: none; }
   .rank li { grid-template-columns: 1.6rem 2.5rem minmax(0, 1fr); }
 }
+
+.logo-bar { transform-box: fill-box; transform-origin: bottom; transition: transform 70ms linear; }

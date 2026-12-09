@@ -68,6 +68,24 @@ function paint(canvas: HTMLCanvasElement, bins: number[] | null, playing: boolea
   }
 }
 
+/** Las barras del logo suben y bajan con la música; en pausa vuelven a su forma. */
+function paintLogo(bins: number[] | null, moving: boolean): void {
+  const t = performance.now() / 1000;
+  document.querySelectorAll<SVGRectElement>(".logo-bar").forEach((bar, i) => {
+    if (!moving) {
+      bar.style.transform = "";
+      return;
+    }
+    const slot = i % 4;
+    // Cada barra escucha una zona: de los graves (izquierda) a los agudos (derecha).
+    const level = bins
+      ? Math.min(1, (bins[[1, 6, 12, 19][slot]] ?? 0) * [0.95, 1.05, 1.2, 1.45][slot])
+      : Math.abs(Math.sin(t * (2.3 + slot * 0.7) + slot * 1.4));
+    const height = 4 + level * 24;
+    bar.style.transform = `scaleY(${(height / bar.height.baseVal.value).toFixed(3)})`;
+  });
+}
+
 function ago(unix?: number): string {
   if (!unix) return "";
   const diff = Date.now() - unix * 1000;
@@ -298,6 +316,7 @@ export default function Player() {
         const max = arr.reduce((peak, value) => Math.max(peak, value), 0);
         if (max > 4) bins = sample(arr, 28);
       }
+      paintLogo(bins, playing && !reduced);
       if (barRef.current) paint(barRef.current, bins, playing, reduced);
       if (sheetRef.current) paint(sheetRef.current, bins, playing, reduced);
       frame = requestAnimationFrame(loop);
