@@ -1,60 +1,28 @@
 ---
 import Base from "../layouts/Base.astro";
 import { station } from "../config/station";
-import { charts, genres, type GenreId } from "../data/charts";
-
-const moveLabel = { up: "Sube", down: "Baja", same: "Igual", new: "Nueva" } as const;
 ---
 
 <Base
-  title="Ranking"
-  description={`Top de ejemplo de ${station.name}. No es una medición oficial: es la rotación que la cabina pondría esta semana.`}
+  title="Ranking: lo más sonado en la radio"
+  description={`Las canciones y los artistas que más suenan en ${station.name}, radio online de Ciudad Guayana. Pide tu tema por WhatsApp.`}
 >
   <header class="page-head">
     <div class="shell">
-      <p class="kicker">Lista de ejemplo</p>
-      <h1 class="display">Ranking</h1>
+      <p class="kicker">Últimos 7 días</p>
+      <h1 class="display">Lo más sonado</h1>
       <p class="lede">
-        El Hit Hot trae 20 puestos. El resto de las listas son más cortas. No sale de una encuesta: es el orden de ejemplo de la cabina.
-        En joropo, Alma llanera va como joropo y Caballo viejo como pasaje.
+        Este ranking se arma solo con las canciones que suenan en la radio. <span data-ranking-since></span>
       </p>
     </div>
   </header>
   <section class="section">
-    <div class="shell" data-charts data-genre="hot">
-      <div class="chips" role="group" aria-label="Género">
-        {
-          genres.map((genre) => (
-            <button type="button" data-pick-genre={genre.id} aria-pressed={genre.id === "hot" ? "true" : "false"}>
-              {genre.label}
-            </button>
-          ))
-        }
-      </div>
-      {
-        (Object.keys(charts) as GenreId[]).map((id) => (
-          <ol class="rank" data-chart={id}>
-            {charts[id].map((song) => (
-              <li>
-                <span class="rank-num">{song.rank}</span>
-                <img src={song.cover} alt="" width="64" height="64" />
-                <div>
-                  <strong>{song.title}</strong>
-                  <p class="muted">
-                    {song.artist} · {song.genre} · {song.weeks} {song.weeks === 1 ? "semana" : "semanas"}
-                  </p>
-                </div>
-                <div>
-                  <span class={`move ${song.move}`}>{moveLabel[song.move]}</span>
-                  <a href={`/contacto?cancion=${encodeURIComponent(song.title)}&artista=${encodeURIComponent(song.artist)}`}>
-                    Pedirla
-                  </a>
-                </div>
-              </li>
-            ))}
-          </ol>
-        ))
-      }
+    <div class="shell">
+      <ol class="top" data-ranking="20">
+        <li class="top-empty">Cargando el ranking…</li>
+      </ol>
+      <h2 class="display block-title" style="margin-top:2rem">Artistas que más suenan</h2>
+      <ol class="top-artists" data-ranking-artists></ol>
     </div>
   </section>
 </Base>

@@ -500,14 +500,6 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   color: #fff;
   border-color: var(--mast);
 }
-[data-charts] [data-chart] { display: none; }
-[data-charts][data-genre="hot"] [data-chart="hot"],
-[data-charts][data-genre="salsa"] [data-chart="salsa"],
-[data-charts][data-genre="merengue"] [data-chart="merengue"],
-[data-charts][data-genre="gaita"] [data-chart="gaita"],
-[data-charts][data-genre="reggaeton"] [data-chart="reggaeton"],
-[data-charts][data-genre="joropo"] [data-chart="joropo"],
-[data-charts][data-genre="pop"] [data-chart="pop"] { display: block; }
 [data-events][data-region="ve"] [data-region-item="diaspora"],
 [data-events][data-region="diaspora"] [data-region-item="ve"] { display: none; }
 
@@ -654,4 +646,58 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   .rank li { grid-template-columns: 1.6rem 2.5rem minmax(0, 1fr); }
 }
 
+/* Ranking real: los tres primeros llevan oro, plata y bronce. */
+.top { display: grid; gap: 0.5rem; }
+.top li {
+  display: grid;
+  grid-template-columns: 2.6rem 3.5rem minmax(0, 1fr) auto;
+  gap: 0.75rem;
+  align-items: center;
+  padding: 0.6rem 0.75rem;
+  background: var(--elev);
+  border: 1px solid var(--line);
+}
+.top li.top-empty { display: block; }
+.top img { width: 3.5rem; height: 3.5rem; object-fit: cover; }
+.top-num {
+  display: grid;
+  place-items: center;
+  width: 2.6rem;
+  height: 2.6rem;
+  border-radius: 50%;
+  background: var(--soft);
+  color: #141414;
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  font-weight: 700;
+}
+.top li:nth-child(1) .top-num { background: #ffd34d; }
+.top li:nth-child(2) .top-num { background: #d6d8de; }
+.top li:nth-child(3) .top-num { background: #e9ab7d; }
+.top li:nth-child(1) { border-color: var(--heat); border-width: 2px; }
+.top-info strong, .top-info p { display: block; overflow-wrap: anywhere; }
+.top-info strong { line-height: 1.2; }
+.top-bar { display: block; height: 0.3rem; margin-top: 0.3rem; background: var(--soft); }
+.top-bar::after { content: ""; display: block; height: 100%; width: var(--fill); background: var(--heat); }
+.top-ask {
+  min-height: 2.75rem;
+  display: inline-flex;
+  align-items: center;
+  padding: 0 0.8rem;
+  background: var(--ink);
+  color: #fff;
+  text-decoration: none;
+  font-weight: 700;
+}
+.top-artists { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.8rem; }
+.top-artists li { padding: 0.4rem 0.8rem; background: var(--elev); border: 1px solid var(--line); font-weight: 600; }
+@media (max-width: 520px) {
+  .top li { grid-template-columns: 2.6rem minmax(0, 1fr) auto; }
+  .top img { display: none; }
+}
+
 .logo-bar { transform-box: fill-box; transform-origin: bottom; transition: transform 70ms linear; }
+
+/* Nombres de canciones largos no deben ensanchar la página en el teléfono. */
+.split > * { min-width: 0; }
+.play-list li > *, .recent li > span:first-child { min-width: 0; overflow-wrap: anywhere; }

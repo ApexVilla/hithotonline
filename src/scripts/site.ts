@@ -1,6 +1,7 @@
 import { station } from "../config/station";
 import { hosts } from "../data/hosts";
 import { shows } from "../data/shows";
+import { paintRanking } from "./ranking";
 import { currentSlot, formatVet, nextUp, weekdayLong } from "../lib/on-air";
 
 function paint(): void {
@@ -204,8 +205,10 @@ function boot(): void {
   paint();
   bindForm();
   bindSliders();
+  void paintRanking();
 }
 
 boot();
 document.addEventListener("astro:page-load", boot);
 window.setInterval(paint, 20000);
+window.setInterval(() => void paintRanking(), 120000);
