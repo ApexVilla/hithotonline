@@ -3,7 +3,7 @@ import Base from "../layouts/Base.astro";
 import { station } from "../config/station";
 ---
 
-<Base title="Página no encontrada" description={`Esta dirección no existe en ${station.name}.`}>
+<Base noindex title="Página no encontrada" description={`Esta dirección no existe en ${station.name}.`}>
   <header class="page-head">
     <div class="shell">
       <p class="kicker">404</p>

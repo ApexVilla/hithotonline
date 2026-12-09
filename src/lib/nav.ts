@@ -1,7 +1,7 @@
 export const nav = [
   { href: "/programacion", label: "Programación" },
   { href: "/locutores", label: "Locutores" },
-  { href: "/noticias", label: "Noticias" },
+  { href: "/blog", label: "Blog" },
   { href: "/ranking", label: "Ranking" },
   { href: "/podcasts", label: "Podcasts" },
   { href: "/eventos", label: "Eventos" },

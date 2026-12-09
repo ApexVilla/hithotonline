@@ -1,0 +1,33 @@
+---
+import Base from "../../layouts/Base.astro";
+import { station } from "../../config/station";
+import { posts } from "../../data/posts";
+---
+
+<Base
+  title="Blog de radio, gaita y música en vivo"
+  description={`Guías y música en el blog de ${station.name}: cómo escuchar radio online, pedir canciones, la gaita zuliana y publicidad en radio.`}
+>
+  <header class="page-head">
+    <div class="shell">
+      <p class="kicker">{station.name}</p>
+      <h1 class="display">Blog</h1>
+      <p class="lede">Guías para escuchar y participar, y la música que suena en esta radio.</p>
+    </div>
+  </header>
+  <section class="section">
+    <div class="shell cards cols-3">
+      {
+        posts.map((post) => (
+          <a class="story-card" href={`/blog/${post.slug}`}>
+            <img src={post.image} alt="" width="800" height="500" />
+            <div class="story-body">
+              <h2>{post.title}</h2>
+              <p>{post.description}</p>
+            </div>
+          </a>
+        ))
+      }
+    </div>
+  </section>
+</Base>

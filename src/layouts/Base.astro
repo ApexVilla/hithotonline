@@ -5,35 +5,65 @@ import Footer from "../components/Footer.astro";
 import Header from "../components/Header.astro";
 import Player from "../components/Player";
 import { station } from "../config/station";
+import { isExample } from "../lib/seo";
 import "../styles/global.css";
 
 interface Props {
   title?: string;
   description?: string;
   radio?: boolean;
+  noindex?: boolean;
+  /** Datos estructurados propios de la página (reemplazan al WebPage genérico). */
+  schema?: Record<string, unknown>;
 }
 
-const { title, description = station.description, radio = false } = Astro.props;
+const { title, description = station.description, radio = false, noindex = false, schema } = Astro.props;
+const hidden = noindex || isExample(Astro.url.pathname);
 const pageTitle = title ? `${title} · ${station.name}` : `${station.name} · ${station.tagline}`;
 const canonical = new URL(Astro.url.pathname, station.url).href;
 const image = new URL("/og.png", station.url).href;
 const theme = station.colors;
-const jsonLd = {
-  "@context": "https://schema.org",
-  "@type": radio ? "RadioStation" : "WebPage",
-  name: radio ? station.name : pageTitle,
-  description,
-  url: canonical,
-  inLanguage: station.locale,
-  ...(radio
-    ? {
-        broadcastDisplayName: station.name,
-        areaServed: ["VE", "CO", "ES", "US", "CL", "PE", "BR"],
-      }
-    : {
-        isPartOf: { "@type": "WebSite", name: station.name, url: station.url },
-      }),
-};
+const jsonLd = schema ?? (radio
+  ? {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebSite",
+          name: station.name,
+          alternateName: ["Hit Hot Online", "HitHot"],
+          url: station.url,
+          inLanguage: station.locale,
+        },
+        {
+          "@type": "RadioStation",
+          name: station.name,
+          alternateName: ["Hit Hot Online", "HitHot"],
+          broadcastDisplayName: station.name,
+          description,
+          url: canonical,
+          image,
+          logo: new URL("/icons/icon-512.png", station.url).href,
+          email: station.email,
+          telephone: `+${station.whatsapp}`,
+          address: {
+            "@type": "PostalAddress",
+            addressLocality: station.legal.ciudad,
+            addressRegion: station.legal.estado,
+            addressCountry: "VE",
+          },
+          areaServed: ["VE", "CO", "ES", "US", "CL", "PE", "BR"],
+        },
+      ],
+    }
+  : {
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      name: pageTitle,
+      description,
+      url: canonical,
+      inLanguage: station.locale,
+      isPartOf: { "@type": "WebSite", name: station.name, url: station.url },
+    });
 ---
 
 <!doctype html>
@@ -46,10 +76,10 @@ const jsonLd = {
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={canonical} />
+    {!noindex && <link rel="canonical" href={canonical} />}
     <meta name="theme-color" content={theme.mast} />
     <meta name="author" content={station.name} />
-    <meta name="robots" content="index,follow" />
+    <meta name="robots" content={hidden ? "noindex,follow" : "index,follow,max-image-preview:large"} />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="es_VE" />
     <meta property="og:site_name" content={station.name} />

@@ -108,6 +108,27 @@ async function readMetadata(): Promise<{ current: Track; recent: Track[] } | nul
   const res = await fetch(station.stream.metadataUrl);
   if (!res.ok) return null;
   const data: unknown = await res.json();
+  if (station.stream.metadataFormat === "azuracast") {
+    const root = asRecord(data);
+    const toTrack = async (entry: unknown): Promise<Track | null> => {
+      const row = asRecord(entry);
+      const song = asRecord(row?.song);
+      if (!song) return null;
+      const title = String(song.title || song.text || "En vivo");
+      const artist = String(song.artist || station.name);
+      const album = String(song.album ?? "");
+      const rawArt = typeof song.art === "string" && !song.art.includes("generic_song") ? song.art : undefined;
+      const art = await artworkFor(artist, title, rawArt);
+      const playedAt = Number(row?.played_at);
+      return { title, artist, album, art, playedAt: Number.isFinite(playedAt) && playedAt > 0 ? playedAt : undefined };
+    };
+    if (root?.is_online === false) return null;
+    const current = await toTrack(root?.now_playing);
+    if (!current) return null;
+    const history = Array.isArray(root?.song_history) ? root.song_history.slice(0, 5) : [];
+    const recent = (await Promise.all(history.map(toTrack))).filter((item): item is Track => item !== null);
+    return { current, recent };
+  }
   if (station.stream.metadataFormat === "somafm") {
     const songs = asRecord(data)?.songs;
     if (!Array.isArray(songs) || songs.length === 0) return null;

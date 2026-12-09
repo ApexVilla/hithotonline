@@ -12,9 +12,9 @@ export const station = {
     heat: "Hot",
     suffix: "Online",
   },
-  tagline: "Hits, salsa, gaita y urbano. En vivo desde Ciudad Guayana.",
+  tagline: "Radio online en vivo desde Ciudad Guayana",
   description:
-    "La señal digital de los hits para Venezuela y la diáspora. Salsa, gaita, merengue, reggaetón, joropo y pop latino, en vivo desde Ciudad Guayana.",
+    "Escucha HitHotOnline, radio online de Venezuela en vivo desde Ciudad Guayana: salsa, gaita, merengue, reggaetón, joropo y pop latino. Gratis y sin registro.",
   domain: "hithotonline.com",
   url: "https://hithotonline.com",
   email: "wladimircova41@gmail.com",
@@ -23,20 +23,18 @@ export const station = {
   timezone: "America/Caracas",
   timezoneLabel: "VET · UTC−4",
   /**
-   * Stream público de demostración (Icecast, SomaFM PopTron).
-   * Cámbialo por la señal licenciada de la emisora antes de salir al aire.
-   * Si el servidor nuevo no manda Access-Control-Allow-Origin, pon `cors: false`
-   * para que el audio no se quede mudo al dibujar el visualizador.
+   * Señal propia de la emisora: servidor AzuraCast en radio.hithotonline.com
+   * (Icecast por HTTPS, con Access-Control-Allow-Origin). Sin terceros.
    */
   stream: {
-    url: "https://ice5.somafm.com/poptron-128-mp3",
-    fallbackUrl: "https://ice4.somafm.com/poptron-128-mp3",
+    url: "https://radio.hithotonline.com/listen/hithotonline/radio.mp3",
+    fallbackUrl: "https://radio.hithotonline.com/listen/hithotonline/radio.mp3",
     cors: true,
-    /** "somafm" | "icecast" | "none" */
-    metadataFormat: "somafm" as "somafm" | "icecast" | "none",
-    metadataUrl: "https://somafm.com/songs/poptron.json",
-    /** Busca carátula en iTunes cuando el stream no trae imagen. */
-    artwork: "itunes" as "itunes" | "none",
+    /** "azuracast" | "somafm" | "icecast" | "none" */
+    metadataFormat: "azuracast" as "azuracast" | "somafm" | "icecast" | "none",
+    metadataUrl: "https://radio.hithotonline.com/api/nowplaying/hithotonline",
+    /** "itunes" busca carátula en Apple; "none" usa la carátula propia. */
+    artwork: "none" as "itunes" | "none",
   },
   /** Solo dígitos, con código de país. */
   whatsapp: "584148542470",

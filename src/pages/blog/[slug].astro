@@ -1,0 +1,46 @@
+---
+import Base from "../../layouts/Base.astro";
+import { station } from "../../config/station";
+import { posts } from "../../data/posts";
+import { formatLongDate } from "../../lib/on-air";
+
+export function getStaticPaths() {
+  return posts.map((post) => ({ params: { slug: post.slug }, props: { post } }));
+}
+
+const { post } = Astro.props;
+const url = new URL(Astro.url.pathname, station.url).href;
+const org = { "@type": "Organization", name: station.name, url: station.url };
+const schema = {
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  headline: post.title,
+  description: post.description,
+  datePublished: post.date,
+  image: new URL(post.image, station.url).href,
+  inLanguage: station.locale,
+  mainEntityOfPage: url,
+  author: org,
+  publisher: org,
+};
+---
+
+<Base title={post.title} description={post.description} schema={schema}>
+  <article class="section">
+    <div class="shell article">
+      <p><a href="/blog">Blog</a></p>
+      <h1 class="display">{post.title}</h1>
+      <p class="muted">{formatLongDate(`${post.date}T12:00:00-04:00`)}</p>
+      <img src={post.image} alt={post.imageAlt} width="1200" height="675" />
+      {
+        post.sections.map((section) => (
+          <Fragment>
+            <h2 style="margin-top:1.4rem">{section.heading}</h2>
+            {section.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+          </Fragment>
+        ))
+      }
+      <p style="margin-top:1.4rem"><a class="btn btn-dark" href={post.cta.href}>{post.cta.label}</a></p>
+    </div>
+  </article>
+</Base>
